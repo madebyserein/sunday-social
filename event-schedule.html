@@ -1,0 +1,504 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth" style="scroll-behavior: smooth;"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events — The Sunday Social</title>
+  <meta name="description" content="Sourdough labs, supper clubs, latte throwdowns, and vinyl brunches at The Sunday Social. Browse upcoming events and save your seat.">
+  <meta name="theme-color" content="#B42819">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B42819'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='44' font-weight='bold' fill='%23FFF7E8'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="tailwind.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&amp;family=Bowlby+One+SC&amp;family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&amp;family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="event-schedule.css">
+</head>
+<body class="min-h-screen bg-warm-cream text-on-surface font-body antialiased selection:bg-butter-yellow selection:text-espresso-deep">
+  <div class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- TOP NAVIGATION (Shared App Shell) -->
+    <header class="sticky top-0 z-40 bg-primary border-b-4 border-espresso-deep">
+      <div class="w-full px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <!-- Left Action: The Menu -->
+        <div class="flex items-center gap-4">
+          <a href="index.html#menu" class="inline-flex items-center gap-2 group whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-butter-yellow">
+            <span class="font-label text-label-lg uppercase tracking-wider text-warm-cream underline decoration-butter-yellow decoration-2 underline-offset-4 group-hover:text-butter-yellow transition-colors duration-state-change">
+              The Menu
+            </span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border-2 border-butter-yellow text-butter-yellow group-hover:bg-butter-yellow group-hover:text-espresso-deep transition-colors duration-state-change" aria-hidden="true">
+              <span class="material-symbols-outlined text-base">restaurant_menu</span>
+            </span>
+          </a>
+          <a href="index.html#good-stuff" class="hidden lg:inline-block font-label text-label-lg uppercase tracking-wider text-butter-tint hover:text-butter-yellow transition-colors duration-state-change">
+            The Good Stuff
+          </a>
+        </div>
+
+        <!-- Centered Brand Wordmark -->
+        <a href="index.html#top" class="flex items-center justify-center text-center group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-butter-yellow">
+          <span class="font-slab text-warm-cream text-shadow-espresso-sm text-lg sm:text-2xl lg:text-3xl tracking-tight">
+            THE SUNDAY SOCIAL
+          </span>
+        </a>
+
+        <!-- Right Action: Story + Events (Active) + Book a Table + Mobile Toggle -->
+        <div class="flex items-center gap-4">
+          <a href="index.html#story" class="hidden lg:inline-block font-label text-label-lg uppercase tracking-wider text-butter-tint hover:text-butter-yellow transition-colors duration-state-change">
+            Story
+          </a>
+          <a href="#top" aria-current="page" class="hidden lg:inline-block font-label text-label-lg uppercase tracking-wider text-warm-cream underline decoration-butter-yellow decoration-2 underline-offset-4">
+            Events
+          </a>
+          <a href="index.html#visit" class="hidden sm:inline-flex items-center gap-2.5 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-butter-yellow">
+            <span class="font-label text-label-lg uppercase tracking-wider text-warm-cream underline decoration-butter-yellow decoration-2 underline-offset-4 group-hover:text-butter-yellow transition-colors duration-state-change">
+              Book a Table
+            </span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border-2 border-butter-yellow text-butter-yellow group-hover:bg-butter-yellow group-hover:text-espresso-deep transition-colors duration-state-change" aria-hidden="true">
+              <span class="material-symbols-outlined text-base">calendar_today</span>
+            </span>
+          </a>
+
+          <!-- Mobile menu toggle -->
+          <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep hover:bg-warm-cream transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div id="mobile-nav-drawer" hidden class="md:hidden border-t-4 border-espresso-deep bg-butter-yellow px-4 py-5">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-3">
+          <a href="index.html#good-stuff" class="mobile-nav-link py-2 font-slab text-xl text-espresso-deep border-b-2 border-espresso-deep">The Good Stuff</a>
+          <a href="index.html#menu" class="mobile-nav-link py-2 font-slab text-xl text-espresso-deep border-b-2 border-espresso-deep">The Menu</a>
+          <a href="index.html#story" class="mobile-nav-link py-2 font-slab text-xl text-espresso-deep border-b-2 border-espresso-deep">Our Story</a>
+          <a href="#top" aria-current="page" class="mobile-nav-link py-2 font-slab text-xl text-primary border-b-2 border-espresso-deep">Event Schedule</a>
+          <a href="index.html#visit" class="mobile-nav-link py-2 font-slab text-xl text-espresso-deep border-b-2 border-espresso-deep">Visit Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- SECTION 01 — RETRO 3D HERO STAGE -->
+      <section class="relative bg-primary text-warm-cream border-b-4 border-espresso-deep overflow-x-clip">
+        <!-- Flanking Butter-Yellow Vertical SVG Zigzags -->
+        <svg aria-hidden="true" viewBox="0 0 24 600" preserveAspectRatio="none" class="hidden lg:block pointer-events-none select-none absolute left-0 top-0 h-full w-4 text-butter-yellow z-20">
+          <polygon fill="currentColor" points="0,0 24,25 0,50 24,75 0,100 24,125 0,150 24,175 0,200 24,225 0,250 24,275 0,300 24,325 0,350 24,375 0,400 24,425 0,450 24,475 0,500 24,525 0,550 24,575 0,600 0,600"></polygon>
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 24 600" preserveAspectRatio="none" class="hidden lg:block pointer-events-none select-none absolute right-0 top-0 h-full w-4 text-butter-yellow z-20">
+          <polygon fill="currentColor" points="24,0 0,25 24,50 0,75 24,100 0,125 24,150 0,175 24,200 0,225 24,250 0,275 24,300 0,325 24,350 0,375 24,400 0,425 24,450 0,475 24,500 0,525 24,550 0,575 24,600 24,600"></polygon>
+        </svg>
+
+        <div class="w-full px-6 sm:px-10 lg:px-16 py-12 sm:py-16 lg:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            <!-- Left Retro Slab Headline -->
+            <div class="lg:col-span-7 flex flex-col gap-6">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="font-label text-label-sm uppercase px-3 py-1 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep">
+                  Sunnyside Quarter · Live Calendar
+                </span>
+                <span class="font-label text-label-sm uppercase px-3 py-1 bg-warm-cream text-espresso-deep border-2 border-espresso-deep">
+                  Season 04 · Lineup
+                </span>
+              </div>
+
+              <h1 class="font-slab hero-slab-size text-butter-yellow text-shadow-espresso">
+                <span class="block">EVENT</span>
+                <span class="block text-warm-cream">SCHEDULE.</span>
+              </h1>
+
+              <p class="font-body text-body-lg text-warm-cream max-w-xl text-pretty">
+                Vinyl mornings, sourdough workshops, latte art throwdowns, and late-afternoon courtyard sessions—built for unhurried company.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a href="#lineup" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep hover:bg-warm-cream transition-colors duration-state-change">
+                  <span class="font-label text-label-lg uppercase">Browse Lineup</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+                </a>
+                <a href="#weekly-board" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-transparent text-warm-cream border-2 border-warm-cream hover:bg-warm-cream hover:text-espresso-deep transition-colors duration-state-change">
+                  <span class="font-label text-label-lg uppercase">Weekly Board</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Retro 3D Featured Ticket Stub -->
+            <div class="lg:col-span-5 retro-3d-stage flex justify-center lg:justify-end">
+              <div class="retro-3d-ticket w-full max-w-md bg-warm-cream text-espresso-deep border-4 border-espresso-deep p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-espresso-deep pb-4 mb-5">
+                  <span class="font-label text-label-sm uppercase px-2.5 py-1 bg-primary text-warm-cream border-2 border-espresso-deep">
+                    Headliner · This Sunday
+                  </span>
+                  <span class="font-label text-label-sm uppercase text-espresso-brown tabular-nums">
+                    Ticket #0418
+                  </span>
+                </div>
+
+                <h2 class="font-slab text-3xl sm:text-4xl text-espresso-deep text-shadow-butter mb-3">
+                  VINYL &amp; WAFFLES
+                </h2>
+                <p class="font-body text-body-md text-espresso-brown mb-6">
+                  All-vinyl soul, jazz-funk, and warm buttermilk stacks on the sunlit patio. First pour drops at 9 AM sharp.
+                </p>
+
+                <div class="grid grid-cols-2 gap-3 border-t-2 border-b-2 border-espresso-deep py-4 mb-6">
+                  <div>
+                    <span class="font-label text-label-sm uppercase text-outline block">Date &amp; Time</span>
+                    <span class="font-display font-bold text-lg text-espresso-deep tabular-nums">Sun · 09:00 AM</span>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm uppercase text-outline block">Admission</span>
+                    <span class="font-display font-bold text-lg text-espresso-deep">Free · Walk-In</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-4">
+                  <span class="font-label text-label-sm uppercase text-espresso-brown">
+                    Courtyard Stage · 412 Sunnyside
+                  </span>
+                  <span class="material-symbols-outlined text-2xl text-primary" aria-hidden="true">album</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02 — INFINITE BUTTER-YELLOW TICKER -->
+      <section aria-label="Upcoming highlights" class="bg-butter-yellow text-espresso-deep border-b-4 border-espresso-deep py-3.5 overflow-hidden">
+        <div class="ticker-wrap">
+          <div class="ticker-track flex items-center gap-8 font-slab text-xl sm:text-2xl tracking-tight">
+            <span class="flex items-center gap-8 shrink-0">
+              <span>MORNING VINYL &amp; FILTER</span>
+              <span class="text-primary" aria-hidden="true">✦</span>
+              <span>WILD SOURDOUGH LAB</span>
+              <span class="text-primary" aria-hidden="true">✦</span>
+              <span>LATTE ART THROWDOWN</span>
+              <span class="text-primary" aria-hidden="true">✦</span>
+              <span>TOMATO &amp; BURRATA NIGHT</span>
+              <span class="text-primary" aria-hidden="true">✦</span>
+            </span>
+            <span class="flex items-center gap-8 shrink-0" aria-hidden="true">
+              <span>MORNING VINYL &amp; FILTER</span>
+              <span class="text-primary" aria-hidden="true">✦</span>
+              <span>WILD SOURDOUGH LAB</span>
+              <span class="text-primary" aria-hidden="true">✦</span>
+              <span>LATTE ART THROWDOWN</span>
+              <span class="text-primary" aria-hidden="true">✦</span>
+              <span>TOMATO &amp; BURRATA NIGHT</span>
+              <span class="text-primary" aria-hidden="true">✦</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03 — RETRO 3D EVENT LINEUP GRID -->
+      <section id="lineup" class="bg-warm-cream border-b-4 border-espresso-deep py-16 lg:py-24">
+        <div class="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+              <span class="font-label text-label-sm uppercase px-3 py-1 bg-primary text-warm-cream border-2 border-espresso-deep inline-block mb-3">
+                Upcoming Gatherings
+              </span>
+              <h2 class="font-slab section-slab-size text-espresso-deep text-shadow-butter">
+                THE LINEUP
+              </h2>
+            </div>
+
+            <!-- Interactive Filter Tabs -->
+            <div role="tablist" aria-label="Filter events by category" class="flex flex-wrap items-center gap-3">
+              <button type="button" role="tab" aria-selected="true" data-filter="all" class="event-filter-tab px-5 py-2.5 bg-primary text-on-primary border-2 border-espresso-deep cursor-pointer transition-colors duration-state-change">
+                <span class="font-label text-label-lg uppercase">All Events</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-filter="music" class="event-filter-tab px-5 py-2.5 bg-butter-tint text-espresso-deep border-2 border-espresso-deep hover:bg-butter-yellow cursor-pointer transition-colors duration-state-change">
+                <span class="font-label text-label-lg uppercase">Music &amp; Vinyl</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-filter="workshop" class="event-filter-tab px-5 py-2.5 bg-butter-tint text-espresso-deep border-2 border-espresso-deep hover:bg-butter-yellow cursor-pointer transition-colors duration-state-change">
+                <span class="font-label text-label-lg uppercase">Workshops</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-filter="popup" class="event-filter-tab px-5 py-2.5 bg-butter-tint text-espresso-deep border-2 border-espresso-deep hover:bg-butter-yellow cursor-pointer transition-colors duration-state-change">
+                <span class="font-label text-label-lg uppercase">Pop-Ups</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Retro 3D Cards Grid -->
+          <div class="retro-3d-stage grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+
+            <!-- Event Card 1 -->
+            <article data-category="music" class="event-card retro-3d-card bg-butter-tint border-4 border-espresso-deep p-6 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-espresso-deep pb-3 mb-4">
+                  <span class="font-label text-label-sm uppercase px-2.5 py-0.5 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep">
+                    Mon · Dec 28
+                  </span>
+                  <span class="font-label text-label-sm uppercase text-espresso-brown tabular-nums">
+                    09:00 – 13:00
+                  </span>
+                </div>
+                <h3 class="font-slab text-2xl sm:text-3xl text-espresso-deep text-shadow-butter mb-2">
+                  MORNING VINYL &amp; FILTER
+                </h3>
+                <p class="font-body text-body-md text-espresso-brown mb-5">
+                  Guest selector spinning classic soul 45s alongside bottomless single-origin batch pours.
+                </p>
+              </div>
+              <div class="pt-4 border-t-2 border-espresso-deep flex items-center justify-between gap-3">
+                <span class="font-label text-label-sm uppercase text-espresso-deep">Patio · Free Entry</span>
+                <button type="button" data-rsvp-event="Morning Vinyl &amp; Filter (Mon 09:00)" class="rsvp-btn px-4 py-2 bg-primary text-on-primary border-2 border-espresso-deep font-label text-label-sm uppercase hover:bg-butter-yellow hover:text-espresso-deep transition-colors cursor-pointer">
+                  Save Spot
+                </button>
+              </div>
+            </article>
+
+            <!-- Event Card 2 -->
+            <article data-category="workshop" class="event-card retro-3d-card bg-warm-cream border-4 border-espresso-deep p-6 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-espresso-deep pb-3 mb-4">
+                  <span class="font-label text-label-sm uppercase px-2.5 py-0.5 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep">
+                    Wed · Dec 30
+                  </span>
+                  <span class="font-label text-label-sm uppercase text-espresso-brown tabular-nums">
+                    18:30 – 20:30
+                  </span>
+                </div>
+                <h3 class="font-slab text-2xl sm:text-3xl text-espresso-deep text-shadow-butter mb-2">
+                  WILD SOURDOUGH LAB
+                </h3>
+                <p class="font-body text-body-md text-espresso-brown mb-5">
+                  Hands-on levain folding, scoring, and tasting with our head baker. Take home a jar of house starter.
+                </p>
+              </div>
+              <div class="pt-4 border-t-2 border-espresso-deep flex items-center justify-between gap-3">
+                <span class="font-label text-label-sm uppercase text-espresso-deep tabular-nums">12 Seats · $35</span>
+                <button type="button" data-rsvp-event="Wild Sourdough Lab (Wed 18:30)" class="rsvp-btn px-4 py-2 bg-primary text-on-primary border-2 border-espresso-deep font-label text-label-sm uppercase hover:bg-butter-yellow hover:text-espresso-deep transition-colors cursor-pointer">
+                  Save Spot
+                </button>
+              </div>
+            </article>
+
+            <!-- Event Card 3 -->
+            <article data-category="popup" class="event-card retro-3d-card bg-butter-tint border-4 border-espresso-deep p-6 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-espresso-deep pb-3 mb-4">
+                  <span class="font-label text-label-sm uppercase px-2.5 py-0.5 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep">
+                    Fri · Jan 01
+                  </span>
+                  <span class="font-label text-label-sm uppercase text-espresso-brown tabular-nums">
+                    11:00 – 15:00
+                  </span>
+                </div>
+                <h3 class="font-slab text-2xl sm:text-3xl text-espresso-deep text-shadow-butter mb-2">
+                  NEW YEAR RECOVERY STACK
+                </h3>
+                <p class="font-body text-body-md text-espresso-brown mb-5">
+                  Extra-tall buttermilk pancake flights, espresso tonics, and freshly pressed Valencia OJ all afternoon.
+                </p>
+              </div>
+              <div class="pt-4 border-t-2 border-espresso-deep flex items-center justify-between gap-3">
+                <span class="font-label text-label-sm uppercase text-espresso-deep">Main Room · Walk-In</span>
+                <button type="button" data-rsvp-event="New Year Recovery Stack (Fri 11:00)" class="rsvp-btn px-4 py-2 bg-primary text-on-primary border-2 border-espresso-deep font-label text-label-sm uppercase hover:bg-butter-yellow hover:text-espresso-deep transition-colors cursor-pointer">
+                  Save Spot
+                </button>
+              </div>
+            </article>
+
+            <!-- Event Card 4 -->
+            <article data-category="workshop" class="event-card retro-3d-card bg-warm-cream border-4 border-espresso-deep p-6 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-espresso-deep pb-3 mb-4">
+                  <span class="font-label text-label-sm uppercase px-2.5 py-0.5 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep">
+                    Sat · Jan 02
+                  </span>
+                  <span class="font-label text-label-sm uppercase text-espresso-brown tabular-nums">
+                    17:00 – 19:30
+                  </span>
+                </div>
+                <h3 class="font-slab text-2xl sm:text-3xl text-espresso-deep text-shadow-butter mb-2">
+                  LATTE ART THROWDOWN
+                </h3>
+                <p class="font-body text-body-md text-espresso-brown mb-5">
+                  Friendly neighborhood espresso pour bracket with oat-milk tulips, music, and warm cardamom buns.
+                </p>
+              </div>
+              <div class="pt-4 border-t-2 border-espresso-deep flex items-center justify-between gap-3">
+                <span class="font-label text-label-sm uppercase text-espresso-deep">Espresso Bar · $10</span>
+                <button type="button" data-rsvp-event="Latte Art Throwdown (Sat 17:00)" class="rsvp-btn px-4 py-2 bg-primary text-on-primary border-2 border-espresso-deep font-label text-label-sm uppercase hover:bg-butter-yellow hover:text-espresso-deep transition-colors cursor-pointer">
+                  Save Spot
+                </button>
+              </div>
+            </article>
+
+            <!-- Event Card 5 -->
+            <article data-category="popup" class="event-card retro-3d-card bg-butter-tint border-4 border-espresso-deep p-6 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-espresso-deep pb-3 mb-4">
+                  <span class="font-label text-label-sm uppercase px-2.5 py-0.5 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep">
+                    Sun · Jan 03
+                  </span>
+                  <span class="font-label text-label-sm uppercase text-espresso-brown tabular-nums">
+                    18:00 – 21:30
+                  </span>
+                </div>
+                <h3 class="font-slab text-2xl sm:text-3xl text-espresso-deep text-shadow-butter mb-2">
+                  TOMATO &amp; BURRATA NIGHT
+                </h3>
+                <p class="font-body text-body-md text-espresso-brown mb-5">
+                  One-night-only candlelit supper featuring grilled sourdough tartines, blood orange spritzes, and cherry crostata.
+                </p>
+              </div>
+              <div class="pt-4 border-t-2 border-espresso-deep flex items-center justify-between gap-3">
+                <span class="font-label text-label-sm uppercase text-espresso-deep tabular-nums">24 Seats · $42</span>
+                <button type="button" data-rsvp-event="Tomato &amp; Burrata Night (Sun 18:00)" class="rsvp-btn px-4 py-2 bg-primary text-on-primary border-2 border-espresso-deep font-label text-label-sm uppercase hover:bg-butter-yellow hover:text-espresso-deep transition-colors cursor-pointer">
+                  Save Spot
+                </button>
+              </div>
+            </article>
+
+            <!-- Event Card 6 -->
+            <article data-category="music" class="event-card retro-3d-card bg-warm-cream border-4 border-espresso-deep p-6 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-espresso-deep pb-3 mb-4">
+                  <span class="font-label text-label-sm uppercase px-2.5 py-0.5 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep">
+                    Mon · Jan 04
+                  </span>
+                  <span class="font-label text-label-sm uppercase text-espresso-brown tabular-nums">
+                    10:30 – 13:30
+                  </span>
+                </div>
+                <h3 class="font-slab text-2xl sm:text-3xl text-espresso-deep text-shadow-butter mb-2">
+                  ACOUSTIC COURTYARD
+                </h3>
+                <p class="font-body text-body-md text-espresso-brown mb-5">
+                  Unplugged guitar &amp; upright bass duo under the corner awning while you linger over hot honey toast.
+                </p>
+              </div>
+              <div class="pt-4 border-t-2 border-espresso-deep flex items-center justify-between gap-3">
+                <span class="font-label text-label-sm uppercase text-espresso-deep">Courtyard · Free Entry</span>
+                <button type="button" data-rsvp-event="Acoustic Courtyard (Mon 10:30)" class="rsvp-btn px-4 py-2 bg-primary text-on-primary border-2 border-espresso-deep font-label text-label-sm uppercase hover:bg-butter-yellow hover:text-espresso-deep transition-colors cursor-pointer">
+                  Save Spot
+                </button>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Inline RSVP banner (revealed on button click) -->
+          <div id="rsvp-banner" hidden class="mt-10 bg-butter-yellow border-4 border-espresso-deep p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-[6px_6px_0_#321209]">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-2xl text-primary" aria-hidden="true">confirmation_number</span>
+              <div>
+                <div class="font-label text-label-sm uppercase text-espresso-deep">Spot saved</div>
+                <p id="rsvp-banner-text" class="font-body text-body-md text-espresso-deep font-medium"></p>
+              </div>
+            </div>
+            <button type="button" id="rsvp-dismiss" class="px-4 py-2 bg-warm-cream border-2 border-espresso-deep font-label text-label-sm uppercase text-espresso-deep hover:bg-primary hover:text-warm-cream cursor-pointer">
+              Dismiss
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04 — RETRO 3D WEEKLY MARQUEE TIMETABLE -->
+      <section id="weekly-board" class="bg-butter-tint border-b-4 border-espresso-deep py-16 lg:py-24">
+        <div class="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div class="mb-10">
+            <span class="font-label text-label-sm uppercase px-3 py-1 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep inline-block mb-3">
+              Weekly Rhythm
+            </span>
+            <h2 class="font-slab section-slab-size text-espresso-deep text-shadow-red">
+              THE MARQUEE BOARD
+            </h2>
+          </div>
+
+          <div class="retro-3d-stage">
+            <div class="retro-3d-board bg-warm-cream border-4 border-espresso-deep">
+              <!-- Marquee Top Strip -->
+              <div class="bg-espresso-deep text-butter-yellow px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-b-4 border-espresso-deep">
+                <div class="flex items-center gap-3">
+                  <span class="w-3 h-3 rounded-full bg-butter-yellow inline-block" aria-hidden="true"></span>
+                  <span class="font-slab text-xl sm:text-2xl tracking-tight">NOW SHOWING WEEKLY</span>
+                </div>
+                <span class="font-label text-label-sm uppercase text-warm-cream">412 Sunnyside Lane · Schedule</span>
+              </div>
+
+              <!-- Timetable Rows -->
+              <div class="divide-y-2 divide-espresso-deep">
+                <div class="p-6 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                  <div class="md:col-span-3 font-slab text-xl text-primary">THU · 08:00 AM</div>
+                  <div class="md:col-span-6 font-display font-bold text-xl text-espresso-deep">Early Baker’s Counter &amp; Espresso</div>
+                  <div class="md:col-span-3 md:text-right font-label text-label-sm uppercase text-espresso-brown">Main Counter</div>
+                </div>
+                <div class="p-6 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-butter-tint/50">
+                  <div class="md:col-span-3 font-slab text-xl text-primary">FRI · 05:00 PM</div>
+                  <div class="md:col-span-6 font-display font-bold text-xl text-espresso-deep">Latte Art &amp; Crostata Social</div>
+                  <div class="md:col-span-3 md:text-right font-label text-label-sm uppercase text-espresso-brown">Espresso Bar</div>
+                </div>
+                <div class="p-6 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                  <div class="md:col-span-3 font-slab text-xl text-primary">SAT · 09:00 AM</div>
+                  <div class="md:col-span-6 font-display font-bold text-xl text-espresso-deep">All-Day Sourdough &amp; Filter Club</div>
+                  <div class="md:col-span-3 md:text-right font-label text-label-sm uppercase text-espresso-brown">Full Café</div>
+                </div>
+                <div class="p-6 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-butter-yellow/40">
+                  <div class="md:col-span-3 font-slab text-xl text-primary">SUN · 09:00 AM</div>
+                  <div class="md:col-span-6 font-display font-bold text-xl text-espresso-deep">Sunday Vinyl, Pancakes &amp; Patio Sessions</div>
+                  <div class="md:col-span-3 md:text-right font-label text-label-sm uppercase text-espresso-brown">Courtyard Stage</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (FULL-BLEED ESPRESSO-DEEP BAND) -->
+    <footer class="bg-espresso-deep text-warm-cream py-12 lg:py-16">
+      <div class="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b-2 border-outline">
+          <div class="md:col-span-6 flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <svg class="w-8 h-8 text-butter-yellow animate-spin-slow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 1L14.3 8.2L21.5 6.5L16.2 12L21.5 17.5L14.3 15.8L12 23L9.7 15.8L2.5 17.5L7.8 12L2.5 6.5L9.7 8.2L12 1Z" style="transform-box: fill-box; transform-origin: center;"></path>
+              </svg>
+              <span class="font-slab text-2xl text-butter-yellow">THE SUNDAY SOCIAL</span>
+            </div>
+            <p class="font-body text-body-md text-butter-tint max-w-sm">
+              A neighbourhood brunch house for slow mornings and very good coffee.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase text-butter-yellow mb-1">Explore</span>
+            <a href="index.html#good-stuff" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">The Good Stuff</a>
+            <a href="index.html#menu" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">The Menu</a>
+            <a href="index.html#story" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">Our Story</a>
+            <a href="#top" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">Event Schedule</a>
+            <a href="index.html#visit" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">Visit Us</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase text-butter-yellow mb-1">Contact</span>
+            <a href="mailto:hello@thesundaysocial.com" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">hello@thesundaysocial.com</a>
+            <span class="font-body text-body-sm text-outline-variant">@thesundaysocial</span>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p class="font-label text-label-sm uppercase text-butter-tint">
+            The Sunday Social · Sunnyside Quarter
+          </p>
+          <p class="font-body text-body-sm text-outline-variant">
+            © 2026 The Sunday Social. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="event-schedule.js" defer></script>
+
+
+</body></html>

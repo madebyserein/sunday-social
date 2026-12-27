@@ -1,0 +1,1037 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth" style="scroll-behavior: smooth;"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Sunday Social — Brunch in Sunnyside</title>
+  <meta name="description" content="The Sunday Social is a neighbourhood brunch café and bakery. Explore our broadsheet menu, reserve a table, and drop in for morning coffee.">
+  <meta name="theme-color" content="#B42819">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B42819'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='44' font-weight='bold' fill='%23FFF7E8'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="tailwind.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&amp;family=Bowlby+One+SC&amp;family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&amp;family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&amp;family=UnifrakturMaguntia&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/pancakes.jpg" fetchpriority="high">
+    <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="min-h-screen bg-warm-cream text-on-surface font-body antialiased selection:bg-butter-yellow selection:text-espresso-deep">
+  <div class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- TOP NAVIGATION (Full-bleed primary bar with left/right outlined action badges & centered slab wordmark) -->
+    <header class="sticky top-0 z-40 bg-primary border-b-4 border-espresso-deep">
+      <div class="w-full px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <!-- Left Action: The Menu -->
+        <div class="flex items-center gap-4">
+          <a href="#menu" class="inline-flex items-center gap-2 group whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-butter-yellow">
+            <span class="font-label text-label-lg uppercase tracking-wider text-warm-cream underline decoration-butter-yellow decoration-2 underline-offset-4 group-hover:text-butter-yellow transition-colors duration-state-change">
+              The Menu
+            </span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border-2 border-butter-yellow text-butter-yellow group-hover:bg-butter-yellow group-hover:text-espresso-deep transition-colors duration-state-change" aria-hidden="true">
+              <span class="material-symbols-outlined text-base">restaurant_menu</span>
+            </span>
+          </a>
+          <a href="#good-stuff" class="hidden lg:inline-block font-label text-label-lg uppercase tracking-wider text-butter-tint hover:text-butter-yellow transition-colors duration-state-change">
+            The Good Stuff
+          </a>
+        </div>
+
+        <!-- Centered Brand Wordmark -->
+        <a href="#top" class="flex items-center justify-center text-center group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-butter-yellow">
+          <span class="font-slab text-warm-cream text-shadow-espresso-sm text-lg sm:text-2xl lg:text-3xl tracking-tight">
+            THE SUNDAY SOCIAL
+          </span>
+        </a>
+
+        <!-- Right Action: Story + Book a Table + Mobile Toggle -->
+        <div class="flex items-center gap-4">
+          <a href="#story" class="hidden lg:inline-block font-label text-label-lg uppercase tracking-wider text-butter-tint hover:text-butter-yellow transition-colors duration-state-change">
+            Story
+          </a>
+          <a href="event-schedule.html" class="hidden lg:inline-block font-label text-label-lg uppercase tracking-wider text-butter-tint hover:text-butter-yellow transition-colors duration-state-change">
+            Events
+          </a>
+          <button type="button" data-open-reserve class="hidden sm:inline-flex items-center gap-2.5 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-butter-yellow">
+            <span class="font-label text-label-lg uppercase tracking-wider text-warm-cream underline decoration-butter-yellow decoration-2 underline-offset-4 group-hover:text-butter-yellow transition-colors duration-state-change">
+              Book a Table
+            </span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border-2 border-butter-yellow text-butter-yellow group-hover:bg-butter-yellow group-hover:text-espresso-deep transition-colors duration-state-change" aria-hidden="true">
+              <span class="material-symbols-outlined text-base">calendar_today</span>
+            </span>
+          </button>
+
+          <!-- Mobile menu toggle -->
+          <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep hover:bg-warm-cream transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div id="mobile-nav-drawer" hidden class="md:hidden border-t-4 border-espresso-deep bg-butter-yellow px-4 py-5">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-3">
+          <a href="#good-stuff" class="mobile-nav-link py-2 font-slab text-xl text-espresso-deep border-b-2 border-espresso-deep">The Good Stuff</a>
+          <a href="#menu" class="mobile-nav-link py-2 font-slab text-xl text-espresso-deep border-b-2 border-espresso-deep">The Menu</a>
+          <a href="#story" class="mobile-nav-link py-2 font-slab text-xl text-espresso-deep border-b-2 border-espresso-deep">Our Story</a>
+          <a href="event-schedule.html" class="mobile-nav-link py-2 font-slab text-xl text-espresso-deep border-b-2 border-espresso-deep">Event Schedule</a>
+          <a href="#visit" class="mobile-nav-link py-2 font-slab text-xl text-espresso-deep border-b-2 border-espresso-deep">Visit Us</a>
+          <button type="button" data-open-reserve class="mt-2 inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-on-primary border-2 border-espresso-deep cursor-pointer">
+            <span class="font-label text-label-lg uppercase">Book a table</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- SECTION 01 — HERO (FULL-BLEED MAXIMALIST TOMATO-RED STAGE WITH ZIGZAG EDGES) -->
+      <section class="relative bg-primary text-warm-cream overflow-x-clip">
+
+        <!-- Flanking Butter-Yellow Vertical SVG Zigzags (desktop) -->
+        <svg aria-hidden="true" viewBox="0 0 24 600" preserveAspectRatio="none" class="hidden lg:block pointer-events-none select-none absolute left-0 top-0 h-full w-4 text-butter-yellow z-20">
+          <polygon fill="currentColor" points="0,0 24,25 0,50 24,75 0,100 24,125 0,150 24,175 0,200 24,225 0,250 24,275 0,300 24,325 0,350 24,375 0,400 24,425 0,450 24,475 0,500 24,525 0,550 24,575 0,600 0,600"></polygon>
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 24 600" preserveAspectRatio="none" class="hidden lg:block pointer-events-none select-none absolute right-0 top-0 h-full w-4 text-butter-yellow z-20">
+          <polygon fill="currentColor" points="24,0 0,25 24,50 0,75 24,100 0,125 24,150 0,175 24,200 0,225 24,250 0,275 24,300 0,325 24,350 0,375 24,400 0,425 24,450 0,475 24,500 0,525 24,550 0,575 24,600 24,600"></polygon>
+        </svg>
+
+        <div class="w-full relative z-10 px-6 sm:px-10 lg:px-16 py-12 sm:py-16 lg:py-20 flex flex-col justify-between gap-10 lg:gap-12">
+
+          <!-- Top Sharp Issue Stamps -->
+          <div class="flex flex-wrap items-center justify-between gap-3 hero-enter">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-label text-label-sm uppercase px-3 py-1.5 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep">
+                Sunnyside Quarter · Issue 04
+              </span>
+              <span class="font-label text-label-sm uppercase px-3 py-1.5 bg-warm-cream text-espresso-deep border-2 border-espresso-deep">
+                Fresh Daily · 08:00
+              </span>
+            </div>
+            <p class="font-label text-label-lg uppercase tracking-widest text-butter-tint">
+              Brunch · Bakery · Coffee
+            </p>
+          </div>
+
+          <!-- Oversized Full-Width Slab Headline with 3D Offset Drop Shadow -->
+          <div class="w-full hero-enter hero-enter-delay-1">
+            <h1 class="font-slab hero-slab-size text-butter-yellow text-shadow-espresso w-full">
+              <span class="block">SLOW MORNINGS,</span>
+              <span class="block text-warm-cream">LOUD PLATES.</span>
+            </h1>
+          </div>
+
+          <!-- Full-Width Subcopy & Sharp Outlined CTAs -->
+          <div class="hero-enter hero-enter-delay-2 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pt-6 border-t-2 border-butter-yellow">
+            <p class="font-body text-body-lg text-warm-cream max-w-2xl text-pretty">
+              Buttermilk stacks, hot honey sourdough, and very good coffee—poured warm without the rush.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 shrink-0">
+              <!-- COMPONENT: button-primary -->
+              <a href="#menu" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep hover:bg-warm-cream transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg uppercase">Explore the Menu</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+              </a>
+
+              <!-- COMPONENT: button-with-icon -->
+              <a href="#good-stuff" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-transparent text-warm-cream border-2 border-warm-cream hover:bg-warm-cream hover:text-espresso-deep transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg uppercase">The Good Stuff</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 02 — INFINITE TICKER (HARD-EDGE BUTTER-YELLOW BAND) -->
+      <section aria-label="Brand manifesto ticker" class="relative z-10 ticker-wrap bg-butter-yellow text-espresso-deep border-y-4 border-espresso-deep py-4 sm:py-5 overflow-hidden select-none">
+        <div class="ticker-track items-center">
+          <div class="flex items-center gap-8 pr-8">
+            <span class="font-slab text-xl sm:text-2xl">412 SUNNYSIDE LANE</span>
+            <span class="text-primary font-slab text-2xl" aria-hidden="true">✦</span>
+            <span class="font-slab text-xl sm:text-2xl text-primary">THU–FRI 8 AM – 3 PM</span>
+            <span class="text-espresso-deep font-slab text-2xl" aria-hidden="true">✦</span>
+            <span class="font-slab text-xl sm:text-2xl">SAT–SUN 8 AM – 4 PM</span>
+            <span class="text-primary font-slab text-2xl" aria-hidden="true">✦</span>
+            <span class="font-slab text-xl sm:text-2xl text-primary">WALK-INS WELCOME</span>
+            <span class="text-espresso-deep font-slab text-2xl" aria-hidden="true">✦</span>
+          </div>
+          <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+            <span class="font-slab text-xl sm:text-2xl">412 SUNNYSIDE LANE</span>
+            <span class="text-primary font-slab text-2xl" aria-hidden="true">✦</span>
+            <span class="font-slab text-xl sm:text-2xl text-primary">THU–FRI 8 AM – 3 PM</span>
+            <span class="text-espresso-deep font-slab text-2xl" aria-hidden="true">✦</span>
+            <span class="font-slab text-xl sm:text-2xl">SAT–SUN 8 AM – 4 PM</span>
+            <span class="text-primary font-slab text-2xl" aria-hidden="true">✦</span>
+            <span class="font-slab text-xl sm:text-2xl text-primary">WALK-INS WELCOME</span>
+            <span class="text-espresso-deep font-slab text-2xl" aria-hidden="true">✦</span>
+          </div>
+          <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+            <span class="font-slab text-xl sm:text-2xl">412 SUNNYSIDE LANE</span>
+            <span class="text-primary font-slab text-2xl" aria-hidden="true">✦</span>
+            <span class="font-slab text-xl sm:text-2xl text-primary">THU–FRI 8 AM – 3 PM</span>
+            <span class="text-espresso-deep font-slab text-2xl" aria-hidden="true">✦</span>
+            <span class="font-slab text-xl sm:text-2xl">SAT–SUN 8 AM – 4 PM</span>
+            <span class="text-primary font-slab text-2xl" aria-hidden="true">✦</span>
+            <span class="font-slab text-xl sm:text-2xl text-primary">WALK-INS WELCOME</span>
+            <span class="text-espresso-deep font-slab text-2xl" aria-hidden="true">✦</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03 — THE GOOD STUFF (ASYMMETRIC EDITORIAL RETRO-3D SHOWCASE) -->
+      <section id="good-stuff" class="relative bg-warm-cream overflow-x-clip py-16 lg:py-24 border-b-4 border-espresso-deep">
+        <div class="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+
+          <!-- 3D Drop-Shadow Headline + Pointing Hand SVG + Outlined CTA -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-16 border-b-4 border-espresso-deep pb-8">
+            <div class="flex items-center gap-4 sm:gap-6">
+              <div>
+                <span class="font-label text-label-sm uppercase px-3 py-1 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep inline-block mb-3">
+                  House Favorites
+                </span>
+                <h2 class="font-slab section-slab-size text-primary text-shadow-butter">
+                  THE GOOD STUFF
+                </h2>
+              </div>
+              <!-- Pointing Hand Decorative SVG -->
+              <svg aria-hidden="true" viewBox="0 0 80 48" fill="none" class="hidden sm:block w-16 h-10 text-espresso-deep shrink-0 animate-float-sticker">
+                <path d="M4 22H46L40 12L48 10L62 24L48 38L40 36L46 26H4V22Z" fill="#F2D66D" stroke="#321209" stroke-width="3" stroke-linejoin="round"></path>
+                <circle cx="70" cy="24" r="5" fill="#B42819" stroke="#321209" stroke-width="2.5"></circle>
+              </svg>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+              <p class="font-body text-body-md text-espresso-brown max-w-sm text-pretty">
+                Four loud plates our regulars order before they even sit down. Made to share, or fiercely guarded.
+              </p>
+              <a href="#menu" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep hover:bg-primary hover:text-warm-cream transition-colors duration-state-change shrink-0 self-start sm:self-auto">
+                <span class="font-label text-label-lg uppercase">Full Menu</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Asymmetric 12-Column Editorial Showcase -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+
+            <!-- Left 7-Col Hero Dish: 01 Sunday Stack -->
+            <article class="lg:col-span-7 group flex flex-col justify-between bg-butter-tint border-4 border-espresso-deep p-5 sm:p-7" style="box-shadow: 6px 6px 0 #F2D66D, 12px 12px 0 #321209;">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="flex items-center gap-2.5">
+                    <span class="font-slab text-xl sm:text-2xl text-primary">01</span>
+                    <span class="px-2.5 py-1 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep font-label text-label-sm uppercase">
+                      House Fav
+                    </span>
+                  </div>
+                  <span class="font-slab text-2xl sm:text-3xl text-primary tabular-nums">$16</span>
+                </div>
+
+                <div class="relative overflow-hidden border-4 border-espresso-deep bg-warm-cream aspect-[16/11]">
+                  <img src="assets/pancakes.jpg" width="900" height="900" fetchpriority="high" decoding="async" alt="Tall stack of fluffy buttermilk pancakes with melting maple butter and fresh berries" class="w-full h-full object-cover reveal-photo group-hover:scale-105 transition-transform duration-500">
+                  <div class="absolute bottom-3 left-3 px-3 py-1 bg-warm-cream text-espresso-deep border-2 border-espresso-deep font-label text-label-sm uppercase">
+                    Most Ordered · 8 AM – 3 PM
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-5 border-t-2 border-espresso-deep flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <h3 class="font-slab text-2xl sm:text-3xl text-espresso-deep leading-tight">
+                    SUNDAY STACK
+                  </h3>
+                  <p class="font-body text-body-md text-espresso-brown mt-2 max-w-md">
+                    Fluffy buttermilk pancakes, seasonal berries, whipped maple butter, and warm amber syrup poured tableside.
+                  </p>
+                </div>
+                <a href="#menu" class="inline-flex items-center gap-1.5 font-label text-label-lg uppercase text-primary hover:text-espresso-deep underline decoration-2 underline-offset-4 shrink-0 transition-colors duration-state-change">
+                  <span>See on Menu</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Right 5-Col Staggered Stack: Dishes 02, 03, 04 -->
+            <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+
+              <!-- Dish 02: The Big Morning (Butter Yellow Surface) -->
+              <article class="group bg-butter-yellow border-4 border-espresso-deep p-4 sm:p-5 flex flex-col sm:flex-row items-stretch gap-4" style="box-shadow: 6px 6px 0 #321209;">
+                <div class="w-full sm:w-36 h-44 sm:h-auto shrink-0 overflow-hidden border-2 border-espresso-deep bg-warm-cream">
+                  <img src="assets/eggs-toast.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Sunny-side-up eggs with charred sourdough, crispy smashed potatoes, and fresh greens" class="w-full h-full object-cover reveal-photo group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="px-2 py-0.5 bg-warm-cream text-espresso-deep border-2 border-espresso-deep font-label text-label-sm uppercase">
+                        02 · Savory Hit
+                      </span>
+                      <span class="font-slab text-xl text-espresso-deep tabular-nums">$19</span>
+                    </div>
+                    <h3 class="font-slab text-xl text-espresso-deep leading-tight">
+                      THE BIG MORNING
+                    </h3>
+                    <p class="font-body text-body-md text-espresso-deep mt-1.5">
+                      Sunny eggs, charred sourdough, crispy potatoes and greens.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Dish 03: Hot Honey Toast (Warm Cream Surface, Image Right, Red Offset Shadow) -->
+              <article class="group bg-warm-cream border-4 border-espresso-deep p-4 sm:p-5 flex flex-col-reverse sm:flex-row items-stretch gap-4" style="box-shadow: 6px 6px 0 #B42819;">
+                <div class="flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="px-2 py-0.5 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep font-label text-label-sm uppercase">
+                        03 · Spicy + Sweet
+                      </span>
+                      <span class="font-slab text-xl text-primary tabular-nums">$14</span>
+                    </div>
+                    <h3 class="font-slab text-xl text-espresso-deep leading-tight">
+                      HOT HONEY TOAST
+                    </h3>
+                    <p class="font-body text-body-md text-espresso-brown mt-1.5">
+                      Whipped ricotta, warm blossom honey and crushed red chilli.
+                    </p>
+                  </div>
+                </div>
+                <div class="w-full sm:w-36 h-44 sm:h-auto shrink-0 overflow-hidden border-2 border-espresso-deep bg-butter-tint">
+                  <img src="assets/menu-toast.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Thick country sourdough toast with whipped ricotta, golden honey drizzle, and red chilli flakes" class="w-full h-full object-cover reveal-photo group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </article>
+
+              <!-- Dish 04: Berry French Toast (Primary Red Contrast Card) -->
+              <article class="group bg-primary text-warm-cream border-4 border-espresso-deep p-4 sm:p-5 flex flex-col sm:flex-row items-stretch gap-4" style="box-shadow: 6px 6px 0 #F2D66D;">
+                <div class="w-full sm:w-36 h-44 sm:h-auto shrink-0 overflow-hidden border-2 border-warm-cream bg-espresso-deep">
+                  <img src="assets/french-toast.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Golden brioche French toast topped with fresh raspberries, blackberries, and vanilla bean cream" class="w-full h-full object-cover reveal-photo group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="px-2 py-0.5 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep font-label text-label-sm uppercase">
+                        04 / Brioche Club
+                      </span>
+                      <span class="font-slab text-xl text-warm-cream tabular-nums">$17</span>
+                    </div>
+                    <h3 class="font-slab text-xl text-warm-cream leading-tight">
+                      BERRY FRENCH TOAST
+                    </h3>
+                    <p class="font-body text-body-md text-warm-cream mt-1.5">
+                      Thick-cut brioche, fresh berries and vanilla bean cream.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Bottom Editorial CTA Strip -->
+          <div class="mt-14 pt-8 border-t-4 border-espresso-deep flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <p class="font-display italic text-headline-md text-espresso-deep">
+              Hungry for the rest of the morning lineup?
+            </p>
+            <a href="#menu" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-primary text-on-primary border-2 border-espresso-deep hover:bg-butter-yellow hover:text-espresso-deep transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg uppercase">View Full Menu</span>
+              <span class="material-symbols-outlined" aria-hidden="true">restaurant_menu</span>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 04 — THE MENU (3D AGED BROADSHEET NEWSPAPER) -->
+      <section id="menu" class="bg-butter-tint border-b-4 border-espresso-deep py-16 lg:py-24">
+        <div class="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+              <span class="font-label text-label-sm uppercase px-3 py-1 bg-primary text-warm-cream border-2 border-espresso-deep inline-block mb-3">The Menu</span>
+              <h2 class="font-slab section-slab-size text-espresso-deep text-shadow-butter">
+                THE MENU
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-espresso-deep max-w-md italic">
+            Coffee first. Everything else later.
+            </p>
+          </div>
+
+          <!-- COMPONENT: tabs-horizontal -->
+          <div class="flex flex-col gap-8">
+            <div role="tablist" aria-label="Menu categories" class="flex flex-wrap items-center gap-3">
+              <button role="tab" id="tab-brunch" aria-selected="true" aria-controls="panel-brunch" tabindex="0" class="menu-tab px-6 py-2.5 bg-primary text-on-primary border-2 border-espresso-deep cursor-pointer transition-colors duration-state-change">
+                <span class="font-label text-label-lg uppercase">Brunch</span>
+              </button>
+              <button role="tab" id="tab-bakery" aria-selected="false" aria-controls="panel-bakery" tabindex="-1" class="menu-tab px-6 py-2.5 bg-warm-cream text-espresso-deep border-2 border-espresso-deep hover:bg-butter-yellow cursor-pointer transition-colors duration-state-change">
+                <span class="font-label text-label-lg uppercase">Bakery</span>
+              </button>
+              <button role="tab" id="tab-coffee" aria-selected="false" aria-controls="panel-coffee" tabindex="-1" class="menu-tab px-6 py-2.5 bg-warm-cream text-espresso-deep border-2 border-espresso-deep hover:bg-butter-yellow cursor-pointer transition-colors duration-state-change">
+                <span class="font-label text-label-lg uppercase">Coffee</span>
+              </button>
+              <button role="tab" id="tab-drinks" aria-selected="false" aria-controls="panel-drinks" tabindex="-1" class="menu-tab px-6 py-2.5 bg-warm-cream text-espresso-deep border-2 border-espresso-deep hover:bg-butter-yellow cursor-pointer transition-colors duration-state-change">
+                <span class="font-label text-label-lg uppercase">Drinks</span>
+              </button>
+            </div>
+
+            <!-- 3D Bent Broadsheet Newspaper Spread Stage -->
+            <div class="newspaper-stage py-4 sm:py-8 px-1 sm:px-4">
+              <div data-pointer-newspaper class="newspaper-spread relative">
+                <!-- Stacked Under-Sheets for 3D Paper Thickness -->
+                <div aria-hidden="true" class="newspaper-underlay-2 hidden md:block absolute inset-0 border-2 border-espresso-deep pointer-events-none"></div>
+                <div aria-hidden="true" class="newspaper-underlay-1 hidden md:block absolute inset-0 border-2 border-espresso-deep pointer-events-none"></div>
+                <div class="menu-book" id="menu-book">
+                  <div aria-hidden="true" class="menu-page-flip-shadow"></div>
+
+                <!-- PANEL: BRUNCH -->
+                <div role="tabpanel" id="panel-brunch" aria-labelledby="tab-brunch" tabindex="0" class="menu-panel grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-0 items-stretch">
+                  <!-- LEFT BENT PAGE -->
+                  <div class="newspaper-page-left border-2 border-espresso-deep md:border-r md:border-r-espresso-deep/40 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
+                    <div aria-hidden="true" class="newspaper-crease-h absolute inset-x-0 top-1/2 -translate-y-1/2 h-8 pointer-events-none z-10"></div>
+                    <div aria-hidden="true" class="newspaper-paper-overlay absolute inset-0 pointer-events-none z-30"></div>
+
+                    <div class="relative z-20">
+                      <!-- Left Masthead Half -->
+                      <div class="border-t-2 border-b border-espresso-deep py-1.5 flex items-center justify-between gap-2 font-news-body text-[10px] sm:text-[11px] uppercase tracking-widest news-ink">
+                        <span>Vol. IV · No. 18</span>
+                        <span>Sunnyside Quarter</span>
+                      </div>
+                      <div class="py-4 border-b-4 border-espresso-deep md:text-right">
+                        <div class="font-news-masthead text-4xl sm:text-5xl lg:text-6xl leading-none news-ink">
+                          The Sunday <span class="md:hidden">Gazette</span>
+                        </div>
+                        <p class="font-news-body text-[11px] sm:text-xs italic news-ink opacity-80 mt-1.5">
+                          An Independent Broadsheet of Slow Mornings
+                        </p>
+                      </div>
+                      <div class="border-b-2 border-espresso-deep py-1.5 mb-6 flex items-center justify-between font-news-body text-[10px] uppercase tracking-widest news-ink">
+                        <span>Daily Bill of Fare</span>
+                        <span>Est. 2024</span>
+                      </div>
+
+                      <!-- Left Page Section Header -->
+                      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-espresso-deep pb-2.5 mb-5">
+                        <h3 class="font-news-headline font-black text-2xl sm:text-3xl uppercase tracking-tight news-ink">Section A · Brunch</h3>
+                        <span class="font-news-body text-[11px] italic news-ink">8 AM – 3 PM</span>
+                      </div>
+
+                      <!-- Left Column Dishes -->
+                      <div class="space-y-5">
+                        <div class="font-news-body text-[10px] font-bold uppercase tracking-widest text-primary border-b border-espresso-deep/40 pb-1">Front Page Classics</div>
+                        <div class="border-b border-espresso-deep/25 pb-4">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Sunday Stack <span class="font-news-body text-[11px] news-ink opacity-80 uppercase ml-1">[V]</span></h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$16</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">Fluffy buttermilk pancakes, seasonal berries, whipped maple butter.</p>
+                        </div>
+                        <div class="border-b border-espresso-deep/25 pb-4">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">The Big Morning</h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$19</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">Two sunny-side eggs, charred sourdough, crispy smashed potatoes, herb greens.</p>
+                        </div>
+                        <div class="pb-2">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Hot Honey Toast <span class="font-news-body text-[11px] news-ink opacity-80 uppercase ml-1">[V]</span></h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$14</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">Whipped house ricotta, warm blossom honey, crushed red chilli, country levain.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="relative z-20 mt-8 pt-2.5 border-t-2 border-espresso-deep flex items-center justify-between font-news-body text-[10px] uppercase tracking-widest news-ink opacity-80">
+                      <span>Soy Ink on Newsprint</span>
+                      <span>Page 01</span>
+                    </div>
+                  </div>
+
+                  <!-- RIGHT BENT PAGE -->
+                  <div class="newspaper-page-right border-2 border-espresso-deep md:border-l md:border-l-espresso-deep/40 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
+                    <div aria-hidden="true" class="newspaper-crease-h absolute inset-x-0 top-1/2 -translate-y-1/2 h-8 pointer-events-none z-10"></div>
+                    <div aria-hidden="true" class="newspaper-paper-overlay absolute inset-0 pointer-events-none z-30"></div>
+
+                    <div class="relative z-20">
+                      <!-- Right Masthead Half -->
+                      <div class="border-t-2 border-b border-espresso-deep py-1.5 flex items-center justify-between gap-2 font-news-body text-[10px] sm:text-[11px] uppercase tracking-widest news-ink">
+                        <span>Sunday Edition</span>
+                        <span>Price: One Good Morning</span>
+                      </div>
+                      <div class="py-4 border-b-4 border-espresso-deep flex items-center justify-between gap-3">
+                        <div class="hidden md:block font-news-masthead text-4xl sm:text-5xl lg:text-6xl leading-none news-ink">
+                          Gazette
+                        </div>
+                        <div class="md:hidden font-news-headline font-black text-lg uppercase tracking-wider news-ink">
+                          The Sunday Gazette · Cont.
+                        </div>
+                        <div class="shrink-0 rotate-[-3deg] bg-primary text-warm-cream border-2 border-espresso-deep px-2.5 py-1 font-news-body text-[10px] font-bold uppercase tracking-wider shadow-[2px_2px_0_#321209]">
+                          Fresh Off Press
+                        </div>
+                      </div>
+                      <div class="border-b-2 border-espresso-deep py-1.5 mb-6 flex items-center justify-between font-news-body text-[10px] uppercase tracking-widest news-ink">
+                        <span>Prepared to Order</span>
+                        <span> Menu</span>
+                      </div>
+
+                      <!-- Right Column Dishes -->
+                      <div class="space-y-5">
+                        <div class="font-news-body text-[10px] font-bold uppercase tracking-widest text-primary border-b border-espresso-deep/40 pb-1">Kitchen Dispatches</div>
+                        <div class="border-b border-espresso-deep/25 pb-4">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Berry French Toast <span class="font-news-body text-[11px] news-ink opacity-80 uppercase ml-1">[V]</span></h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$17</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">Thick-cut brioche, macerated raspberries, vanilla bean mascarpone cream.</p>
+                        </div>
+                        <div class="border-b border-espresso-deep/25 pb-4">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Chilli Scramble &amp; Brioche</h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$16</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">Soft-folded pasture eggs, crispy shallots, scallion oil, toasted milk bun.</p>
+                        </div>
+                        <div class="border-b border-espresso-deep/25 pb-4">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Tomato &amp; Burrata Tartine <span class="font-news-body text-[11px] news-ink opacity-80 uppercase ml-1">[V]</span></h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$15</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">Heirloom tomatoes, torn burrata, basil oil, flaky sea salt on grilled sourdough.</p>
+                        </div>
+
+                        <!-- Vintage Newspaper Classified Box -->
+                        <div class="border-2 border-dashed border-espresso-deep bg-butter-tint/60 p-3.5 mt-4">
+                          <div class="font-news-headline font-bold text-xs uppercase tracking-widest news-ink">Editor’s Note · Table Bulletin</div>
+                          <p class="font-news-body text-xs news-ink opacity-85 mt-1 italic leading-relaxed">
+                            Ask your server for today’s warm sourdough loaf end-cuts &amp; cultured butter while they last.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="relative z-20 mt-8 pt-2.5 border-t-2 border-espresso-deep flex items-center justify-between font-news-body text-[10px] uppercase tracking-widest news-ink opacity-80">
+                      <span>Ask About Today’s Specials</span>
+                      <span>Page 02</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- PANEL: BAKERY -->
+                <div role="tabpanel" id="panel-bakery" aria-labelledby="tab-bakery" tabindex="0" hidden class="menu-panel grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-0 items-stretch">
+                  <div class="newspaper-page-left border-2 border-espresso-deep md:border-r md:border-r-espresso-deep/40 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
+                    <div aria-hidden="true" class="newspaper-crease-h absolute inset-x-0 top-1/2 -translate-y-1/2 h-8 pointer-events-none z-10"></div>
+                    <div aria-hidden="true" class="newspaper-paper-overlay absolute inset-0 pointer-events-none z-30"></div>
+                    <div class="relative z-20">
+                      <div class="border-t-2 border-b border-espresso-deep py-1.5 flex items-center justify-between gap-2 font-news-body text-[10px] sm:text-[11px] uppercase tracking-widest news-ink">
+                        <span>Vol. IV · No. 18</span>
+                        <span>Bakery Supplement</span>
+                      </div>
+                      <div class="py-4 border-b-4 border-espresso-deep md:text-right">
+                        <div class="font-news-masthead text-4xl sm:text-5xl lg:text-6xl leading-none news-ink">
+                          The Sunday <span class="md:hidden">Gazette</span>
+                        </div>
+                      </div>
+                      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-espresso-deep py-2.5 mb-5">
+                        <h3 class="font-news-headline font-black text-2xl sm:text-3xl uppercase tracking-tight news-ink">Section B · Bakery</h3>
+                        <span class="font-news-body text-[11px] italic news-ink">Warm from 8 AM</span>
+                      </div>
+                      <div class="space-y-5">
+                        <div class="font-news-body text-[10px] font-bold uppercase tracking-widest text-primary border-b border-espresso-deep/40 pb-1">Laminated &amp; Swirled</div>
+                        <div class="border-b border-espresso-deep/25 pb-4">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Brown Butter Croissant</h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$5.50</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">27-layer laminated pastry with toasted milk solids and flaky sea salt.</p>
+                        </div>
+                        <div class="pb-2">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Cardamom Morning Bun</h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$6</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">Swirled brioche dough, freshly cracked green cardamom, orange zest sugar.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="relative z-20 mt-8 pt-2.5 border-t-2 border-espresso-deep flex items-center justify-between font-news-body text-[10px] uppercase tracking-widest news-ink opacity-80">
+                      <span>Oven Dispatch</span>
+                      <span>Page 03</span>
+                    </div>
+                  </div>
+
+                  <div class="newspaper-page-right border-2 border-espresso-deep md:border-l md:border-l-espresso-deep/40 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
+                    <div aria-hidden="true" class="newspaper-crease-h absolute inset-x-0 top-1/2 -translate-y-1/2 h-8 pointer-events-none z-10"></div>
+                    <div aria-hidden="true" class="newspaper-paper-overlay absolute inset-0 pointer-events-none z-30"></div>
+                    <div class="relative z-20">
+                      <div class="border-t-2 border-b border-espresso-deep py-1.5 flex items-center justify-between gap-2 font-news-body text-[10px] sm:text-[11px] uppercase tracking-widest news-ink">
+                        <span>Morning Pastry</span>
+                        <span>Small Batch</span>
+                      </div>
+                      <div class="py-4 border-b-4 border-espresso-deep flex items-center justify-between gap-3">
+                        <div class="hidden md:block font-news-masthead text-4xl sm:text-5xl lg:text-6xl leading-none news-ink">Gazette</div>
+                        <div class="md:hidden font-news-headline font-black text-lg uppercase tracking-wider news-ink">Bakery · Cont.</div>
+                        <div class="shrink-0 rotate-[-3deg] bg-primary text-warm-cream border-2 border-espresso-deep px-2.5 py-1 font-news-body text-[10px] font-bold uppercase tracking-wider shadow-[2px_2px_0_#321209]">Baked Daily</div>
+                      </div>
+                      <div class="space-y-5 mt-6">
+                        <div class="font-news-body text-[10px] font-bold uppercase tracking-widest text-primary border-b border-espresso-deep/40 pb-1">Tarts &amp; Cakes</div>
+                        <div class="border-b border-espresso-deep/25 pb-4">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Sour Cherry Crostata</h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$7</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">Crisp almond shortcrust lattice filled with tart summer cherries.</p>
+                        </div>
+                        <div class="pb-2">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Pistachio Financier</h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$5</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">Golden brown-butter almond cake topped with roasted Sicilian pistachios.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="relative z-20 mt-8 pt-2.5 border-t-2 border-espresso-deep flex items-center justify-between font-news-body text-[10px] uppercase tracking-widest news-ink opacity-80">
+                      <span>Sunnyside Bakery</span>
+                      <span>Page 04</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- PANEL: COFFEE -->
+                <div role="tabpanel" id="panel-coffee" aria-labelledby="tab-coffee" tabindex="0" hidden class="menu-panel grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-0 items-stretch">
+                  <div class="newspaper-page-left border-2 border-espresso-deep md:border-r md:border-r-espresso-deep/40 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
+                    <div aria-hidden="true" class="newspaper-crease-h absolute inset-x-0 top-1/2 -translate-y-1/2 h-8 pointer-events-none z-10"></div>
+                    <div aria-hidden="true" class="newspaper-paper-overlay absolute inset-0 pointer-events-none z-30"></div>
+                    <div class="relative z-20">
+                      <div class="border-t-2 border-b border-espresso-deep py-1.5 flex items-center justify-between gap-2 font-news-body text-[10px] sm:text-[11px] uppercase tracking-widest news-ink">
+                        <span>Vol. IV · No. 18</span>
+                        <span>Roastery Wire</span>
+                      </div>
+                      <div class="py-4 border-b-4 border-espresso-deep md:text-right">
+                        <div class="font-news-masthead text-4xl sm:text-5xl lg:text-6xl leading-none news-ink">
+                          The Sunday <span class="md:hidden">Gazette</span>
+                        </div>
+                      </div>
+                      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-espresso-deep py-2.5 mb-5">
+                        <h3 class="font-news-headline font-black text-2xl sm:text-3xl uppercase tracking-tight news-ink">Section C · Coffee</h3>
+                        <span class="font-news-body text-[11px] italic news-ink">House Roasted</span>
+                      </div>
+                      <div class="space-y-5">
+                        <div class="font-news-body text-[10px] font-bold uppercase tracking-widest text-primary border-b border-espresso-deep/40 pb-1">Hot &amp; Velvety</div>
+                        <div class="border-b border-espresso-deep/25 pb-4">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Double Espresso</h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$4</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">Washed Ethiopian &amp; Colombian blend. Notes of bergamot and dark cocoa.</p>
+                        </div>
+                        <div class="pb-2">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Oat Honey Cortado</h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$5.50</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">Equal parts espresso and steamed oat milk with a touch of wildflower honey.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="relative z-20 mt-8 pt-2.5 border-t-2 border-espresso-deep flex items-center justify-between font-news-body text-[10px] uppercase tracking-widest news-ink opacity-80">
+                      <span>Dialed-In Daily</span>
+                      <span>Page 05</span>
+                    </div>
+                  </div>
+
+                  <div class="newspaper-page-right border-2 border-espresso-deep md:border-l md:border-l-espresso-deep/40 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
+                    <div aria-hidden="true" class="newspaper-crease-h absolute inset-x-0 top-1/2 -translate-y-1/2 h-8 pointer-events-none z-10"></div>
+                    <div aria-hidden="true" class="newspaper-paper-overlay absolute inset-0 pointer-events-none z-30"></div>
+                    <div class="relative z-20">
+                      <div class="border-t-2 border-b border-espresso-deep py-1.5 flex items-center justify-between gap-2 font-news-body text-[10px] sm:text-[11px] uppercase tracking-widest news-ink">
+                        <span>Espresso Bar</span>
+                        <span>Poured Warm</span>
+                      </div>
+                      <div class="py-4 border-b-4 border-espresso-deep flex items-center justify-between gap-3">
+                        <div class="hidden md:block font-news-masthead text-4xl sm:text-5xl lg:text-6xl leading-none news-ink">Gazette</div>
+                        <div class="md:hidden font-news-headline font-black text-lg uppercase tracking-wider news-ink">Coffee · Cont.</div>
+                        <div class="shrink-0 rotate-[-3deg] bg-primary text-warm-cream border-2 border-espresso-deep px-2.5 py-1 font-news-body text-[10px] font-bold uppercase tracking-wider shadow-[2px_2px_0_#321209]">Single Origin</div>
+                      </div>
+                      <div class="space-y-5 mt-6">
+                        <div class="font-news-body text-[10px] font-bold uppercase tracking-widest text-primary border-b border-espresso-deep/40 pb-1">Bright &amp; Slow</div>
+                        <div class="border-b border-espresso-deep/25 pb-4">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Espresso Tonic</h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$6.50</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">Chilled double shot poured over botanical tonic water and grapefruit peel.</p>
+                        </div>
+                        <div class="pb-2">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Batch Filter Pour</h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$4.50</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">Rotating single-origin filter coffee. Refills for slow mornings.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="relative z-20 mt-8 pt-2.5 border-t-2 border-espresso-deep flex items-center justify-between font-news-body text-[10px] uppercase tracking-widest news-ink opacity-80">
+                      <span>Sunnyside Roasters</span>
+                      <span>Page 06</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- PANEL: DRINKS -->
+                <div role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks" tabindex="0" hidden class="menu-panel grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-0 items-stretch">
+                  <div class="newspaper-page-left border-2 border-espresso-deep md:border-r md:border-r-espresso-deep/40 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
+                    <div aria-hidden="true" class="newspaper-crease-h absolute inset-x-0 top-1/2 -translate-y-1/2 h-8 pointer-events-none z-10"></div>
+                    <div aria-hidden="true" class="newspaper-paper-overlay absolute inset-0 pointer-events-none z-30"></div>
+                    <div class="relative z-20">
+                      <div class="border-t-2 border-b border-espresso-deep py-1.5 flex items-center justify-between gap-2 font-news-body text-[10px] sm:text-[11px] uppercase tracking-widest news-ink">
+                        <span>Vol. IV · No. 18</span>
+                        <span>Beverage Press</span>
+                      </div>
+                      <div class="py-4 border-b-4 border-espresso-deep md:text-right">
+                        <div class="font-news-masthead text-4xl sm:text-5xl lg:text-6xl leading-none news-ink">
+                          The Sunday <span class="md:hidden">Gazette</span>
+                        </div>
+                      </div>
+                      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-espresso-deep py-2.5 mb-5">
+                        <h3 class="font-news-headline font-black text-2xl sm:text-3xl uppercase tracking-tight news-ink">Section D · Drinks</h3>
+                        <span class="font-news-body text-[11px] italic news-ink">Fresh &amp; Bright</span>
+                      </div>
+                      <div class="space-y-5">
+                        <div class="font-news-body text-[10px] font-bold uppercase tracking-widest text-primary border-b border-espresso-deep/40 pb-1">Pressed &amp; Sparkling</div>
+                        <div class="border-b border-espresso-deep/25 pb-4">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Freshly Pressed OJ</h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$6</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">Valencia oranges pressed to order every morning.</p>
+                        </div>
+                        <div class="pb-2">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Blood Orange Spritz (0%)</h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$8</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">Italian bitter aperitivo, blood orange juice, sparkling mineral water.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="relative z-20 mt-8 pt-2.5 border-t-2 border-espresso-deep flex items-center justify-between font-news-body text-[10px] uppercase tracking-widest news-ink opacity-80">
+                      <span>Pressed to Order</span>
+                      <span>Page 07</span>
+                    </div>
+                  </div>
+
+                  <div class="newspaper-page-right border-2 border-espresso-deep md:border-l md:border-l-espresso-deep/40 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
+                    <div aria-hidden="true" class="newspaper-crease-h absolute inset-x-0 top-1/2 -translate-y-1/2 h-8 pointer-events-none z-10"></div>
+                    <div aria-hidden="true" class="newspaper-paper-overlay absolute inset-0 pointer-events-none z-30"></div>
+                    <div class="relative z-20">
+                      <div class="border-t-2 border-b border-espresso-deep py-1.5 flex items-center justify-between gap-2 font-news-body text-[10px] sm:text-[11px] uppercase tracking-widest news-ink">
+                        <span>Cold Bar</span>
+                        <span>Zero Proof</span>
+                      </div>
+                      <div class="py-4 border-b-4 border-espresso-deep flex items-center justify-between gap-3">
+                        <div class="hidden md:block font-news-masthead text-4xl sm:text-5xl lg:text-6xl leading-none news-ink">Gazette</div>
+                        <div class="md:hidden font-news-headline font-black text-lg uppercase tracking-wider news-ink">Drinks · Cont.</div>
+                        <div class="shrink-0 rotate-[-3deg] bg-primary text-warm-cream border-2 border-espresso-deep px-2.5 py-1 font-news-body text-[10px] font-bold uppercase tracking-wider shadow-[2px_2px_0_#321209]">Zero Proof</div>
+                      </div>
+                      <div class="space-y-5 mt-6">
+                        <div class="font-news-body text-[10px] font-bold uppercase tracking-widest text-primary border-b border-espresso-deep/40 pb-1">Tea &amp; Shrubs</div>
+                        <div class="border-b border-espresso-deep/25 pb-4">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Iced Ceremonial Matcha</h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$6.50</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">First-harvest Uji matcha whisked over ice with oat or whole milk.</p>
+                        </div>
+                        <div class="pb-2">
+                          <div class="flex items-baseline gap-2">
+                            <h4 class="font-news-headline font-bold text-xl news-ink min-w-0">Strawberry Rhubarb Soda</h4>
+                            <span class="flex-1 border-b-2 border-dotted border-espresso-brown/45"></span>
+                            <span class="font-news-body text-base font-bold news-ink tabular-nums shrink-0">$6.50</span>
+                          </div>
+                          <p class="font-news-body text-xs sm:text-sm news-ink opacity-85 mt-1.5 leading-relaxed">House-simmered fruit shrub, lemon verbena, crushed ice.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="relative z-20 mt-8 pt-2.5 border-t-2 border-espresso-deep flex items-center justify-between font-news-body text-[10px] uppercase tracking-widest news-ink opacity-80">
+                      <span>Sunnyside Bar</span>
+                      <span>Page 08</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 05 — MORE THAN A MEAL (FULL-BLEED BUTTER-YELLOW STORY BAND) -->
+      <section id="story" class="bg-butter-yellow text-espresso-deep border-b-4 border-espresso-deep py-16 lg:py-24">
+        <div class="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+            <!-- Left Raw Sharp-Edged Photography Collage -->
+            <div class="lg:col-span-6 relative">
+              <div class="grid grid-cols-12 gap-4 items-end">
+                <div class="col-span-8 border-4 border-espresso-deep bg-warm-cream p-2">
+                  <div class="overflow-hidden aspect-[4/3]">
+                    <img src="assets/cafe-interior.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Warm sunlit neighbourhood brunch café interior with wooden tables and morning window light" class="w-full h-full object-cover reveal-photo">
+                  </div>
+                </div>
+                <div class="col-span-4 -ml-6 mb-4 z-10 border-4 border-espresso-deep bg-primary p-2 rotate-2">
+                  <div class="overflow-hidden aspect-[3/4]">
+                    <img src="assets/coffee-table.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Iced espresso tonic and ceramic latte next to a flaky croissant on a sunny wooden table" class="w-full h-full object-cover reveal-photo">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Artistic Reference Collage Stamp -->
+              <div class="hidden sm:block absolute -bottom-6 left-8 w-28 border-4 border-espresso-deep bg-warm-cream p-1.5 -rotate-6">
+                <img src="assets/collage.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Playful red and cream coffee illustration collage piece" class="w-full h-20 object-cover">
+              </div>
+            </div>
+
+            <!-- Right Editorial Narrative -->
+            <div class="lg:col-span-6 flex flex-col gap-6">
+              <span class="font-label text-label-sm uppercase px-3 py-1 bg-primary text-warm-cream border-2 border-espresso-deep self-start">
+                Our Story
+              </span>
+              <h2 class="font-slab section-slab-size text-espresso-deep text-balance">
+                STAY FOR
+                <span class="block text-primary text-shadow-espresso-sm mt-1">ONE MORE MORNING.</span>
+              </h2>
+              <div class="flex flex-col gap-4 max-w-prose">
+                <p class="font-body text-body-lg text-espresso-deep text-pretty">
+                  We started The Sunday Social around a simple belief: the best mornings aren’t rushed, scheduled, or eaten out of a paper bag on the way to somewhere else.
+                </p>
+                <p class="font-body text-body-md text-espresso-brown text-pretty">
+                  Sunlight hits the corner tables around nine. The espresso grinder hums, the griddle sizzles with browned butter, and nobody ever asks you to hurry up with the check. Stay for one more.
+                </p>
+              </div>
+              <div class="pt-2 flex items-center gap-4">
+                <span class="inline-block w-12 h-1 bg-primary" aria-hidden="true"></span>
+                <span class="font-display italic font-bold text-headline-md text-espresso-deep">“Stay for one more.”</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06 — THE LITTLE DETAILS (FULL-BLEED TOMATO-RED BAND) -->
+      <section class="bg-primary text-on-primary border-b-4 border-espresso-deep py-16 lg:py-20">
+        <div class="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="font-label text-label-sm uppercase px-3 py-1 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep inline-block mb-3">
+                The Little Details
+              </span>
+              <h2 class="font-slab section-slab-size text-butter-yellow text-shadow-espresso">
+                COME HUNGRY. LEAVE HAPPY.
+              </h2>
+            </div>
+          </div>
+
+          <!-- Sharp 0px-radius 4-column Editorial Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-4 border-espresso-deep bg-warm-cream text-espresso-deep">
+            <div class="p-6 sm:p-7 border-b-4 sm:border-r-4 lg:border-b-0 border-espresso-deep flex flex-col justify-between gap-4">
+              <span class="font-slab text-3xl text-primary">01</span>
+              <div>
+                <h3 class="font-display font-bold text-headline-md text-espresso-deep">Freshly brewed coffee</h3>
+                <p class="font-body text-body-sm text-outline mt-1.5 text-balance">Dialed-in every morning for bright espresso and bottomless filter pours.</p>
+              </div>
+            </div>
+            <div class="p-6 sm:p-7 border-b-4 lg:border-r-4 lg:border-b-0 border-espresso-deep flex flex-col justify-between gap-4 bg-butter-tint">
+              <span class="font-slab text-3xl text-primary">02</span>
+              <div>
+                <h3 class="font-display font-bold text-headline-md text-espresso-deep">Freshly baked treats</h3>
+                <p class="font-body text-body-sm text-outline mt-1.5 text-balance">Laminated pastries, cardamom buns, and fruit crostatas straight off the rack.</p>
+              </div>
+            </div>
+            <div class="p-6 sm:p-7 border-b-4 sm:border-b-0 sm:border-r-4 border-espresso-deep flex flex-col justify-between gap-4">
+              <span class="font-slab text-3xl text-primary">03</span>
+              <div>
+                <h3 class="font-display font-bold text-headline-md text-espresso-deep">Weekend brunch</h3>
+                <p class="font-body text-body-sm text-outline mt-1.5 text-balance">Fluffy stacks, crispy potatoes, and warm sourdough served without the rush.</p>
+              </div>
+            </div>
+            <div class="p-6 sm:p-7 flex flex-col justify-between gap-4 bg-butter-tint">
+              <span class="font-slab text-3xl text-primary">04</span>
+              <div>
+                <h3 class="font-display font-bold text-headline-md text-espresso-deep">Good company</h3>
+                <p class="font-body text-body-sm text-outline mt-1.5 text-balance">Long wooden tables built for catching up, sharing plates, and lingering.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 07 — VISIT US (FULL-BLEED WARM-CREAM BAND + RESERVATION) -->
+      <section id="visit" class="bg-warm-cream border-b-4 border-espresso-deep py-16 lg:py-24">
+        <div class="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+            <!-- Left Info Column -->
+            <div class="lg:col-span-6 flex flex-col gap-6">
+              <span class="font-label text-label-sm uppercase px-3 py-1 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep self-start">
+                Visit us
+              </span>
+              <h2 class="font-slab section-slab-size text-espresso-deep text-balance">
+                YOUR TABLE IS <span class="text-primary text-shadow-butter">WAITING.</span>
+              </h2>
+              <p class="font-body text-body-lg text-espresso-deep max-w-prose">
+                Drop in for a slow morning, or reserve a table for brunch. We keep a few seats for walk-ins every day.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t-4 border-espresso-deep">
+                <div>
+                  <h3 class="font-label text-label-sm uppercase text-primary mb-1">Location</h3>
+                  <p class="font-body text-body-md text-espresso-deep font-medium">412 Sunnyside Lane<br>Sunnyside Quarter</p>
+                </div>
+                <div>
+                  <h3 class="font-label text-label-sm uppercase text-primary mb-1">Hours</h3>
+                  <p class="font-body text-body-md text-espresso-deep font-medium">Thu–Fri: 8 AM – 3 PM<br>Sat–Sun: 8 AM – 4 PM</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a href="mailto:hello@thesundaysocial.com" class="inline-flex items-center gap-2 px-6 py-3 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep hover:bg-primary hover:text-warm-cream transition-colors duration-state-change">
+                  <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                  <span class="font-label text-label-lg uppercase">hello@thesundaysocial.com</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Interactive  Reservation Card (0px sharp edges) -->
+            <div class="lg:col-span-6">
+              <div class="bg-butter-tint border-4 border-espresso-deep p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-2 border-b-4 border-espresso-deep pb-4 mb-6">
+                  <div>
+                    <h3 class="font-slab text-2xl text-espresso-deep">Book a table</h3>
+                    <p class="font-body text-body-sm text-outline">We’ll confirm your reservation by email.</p>
+                  </div>
+                  <span class="px-2.5 py-1 bg-butter-yellow border-2 border-espresso-deep font-label text-label-sm uppercase text-espresso-deep"></span>
+                </div>
+
+                <form id="reservation-form" class="flex flex-col gap-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-1.5">
+                      <label for="guest-name" class="font-label text-label-sm uppercase text-espresso-deep">Your Name</label>
+                      <input id="guest-name" name="guestName" type="text" required placeholder="Your name" class="w-full px-4 py-2.5 bg-warm-cream border-2 border-espresso-deep text-espresso-deep placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                      <label for="guest-email" class="font-label text-label-sm uppercase text-espresso-deep">Email Address</label>
+                      <input id="guest-email" name="guestEmail" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 bg-warm-cream border-2 border-espresso-deep text-espresso-deep placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-1.5">
+                      <label for="party-size" class="font-label text-label-sm uppercase text-espresso-deep">Party Size</label>
+                      <select id="party-size" name="partySize" class="w-full px-4 py-2.5 bg-warm-cream border-2 border-espresso-deep text-espresso-deep focus:outline-none focus:ring-2 focus:ring-primary">
+                        <option value="2">2 Guests</option>
+                        <option value="4" selected>4 Guests</option>
+                        <option value="6">6 Guests</option>
+                      </select>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                      <label for="brunch-day" class="font-label text-label-sm uppercase text-espresso-deep">Preferred Morning</label>
+                      <select id="brunch-day" name="brunchDay" class="w-full px-4 py-2.5 bg-warm-cream border-2 border-espresso-deep text-espresso-deep focus:outline-none focus:ring-2 focus:ring-primary">
+                        <option value="Saturday — 10:30 AM">Saturday — 10:30 AM</option>
+                        <option value="Sunday — 10:00 AM" selected>Sunday — 10:00 AM</option>
+                        <option value="Sunday — 12:30 PM">Sunday — 12:30 PM</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-primary text-on-primary border-2 border-espresso-deep hover:bg-butter-yellow hover:text-espresso-deep transition-colors duration-state-change cursor-pointer">
+                    <span class="font-label text-label-lg uppercase">Request a table</span>
+                  </button>
+                </form>
+
+                <!--  Confirmation State -->
+                <div id="reservation-confirmation" hidden class="flex flex-col gap-4 p-5 bg-warm-cream border-2 border-espresso-deep">
+                  <div class="flex items-center gap-2 text-primary">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    <span class="font-label text-label-sm uppercase">Request received</span>
+                  </div>
+                  <p id="reservation-confirmation-text" class="font-body text-body-md text-espresso-deep"></p>
+                  <button type="button" id="reservation-reset-btn" class="self-start px-4 py-2 bg-butter-yellow border-2 border-espresso-deep font-label text-label-sm uppercase text-espresso-deep hover:bg-primary hover:text-warm-cream cursor-pointer">
+                    Edit request
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (FULL-BLEED ESPRESSO-DEEP BAND) -->
+    <footer class="bg-espresso-deep text-warm-cream py-12 lg:py-16">
+      <div class="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b-2 border-outline">
+          <div class="md:col-span-6 flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <svg class="w-8 h-8 text-butter-yellow animate-spin-slow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 1L14.3 8.2L21.5 6.5L16.2 12L21.5 17.5L14.3 15.8L12 23L9.7 15.8L2.5 17.5L7.8 12L2.5 6.5L9.7 8.2L12 1Z" style="transform-box: fill-box; transform-origin: center;"></path>
+              </svg>
+              <span class="font-slab text-2xl text-butter-yellow">THE SUNDAY SOCIAL</span>
+            </div>
+            <p class="font-body text-body-md text-butter-tint max-w-sm">
+              A neighbourhood brunch house for slow mornings and very good coffee.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase text-butter-yellow mb-1">Explore</span>
+            <a href="#good-stuff" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">The Good Stuff</a>
+            <a href="#menu" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">The Menu</a>
+            <a href="#story" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">Our Story</a>
+            <a href="event-schedule.html" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">Event Schedule</a>
+            <a href="#visit" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">Visit Us</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase text-butter-yellow mb-1"> Contact</span>
+            <a href="mailto:hello@thesundaysocial.com" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">hello@thesundaysocial.com</a>
+            <span class="font-body text-body-sm text-outline-variant">@thesundaysocial</span>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p class="font-label text-label-sm uppercase text-butter-tint">
+            The Sunday Social · Sunnyside Quarter
+          </p>
+          <p class="font-body text-body-sm text-outline-variant">
+            © 2026 The Sunday Social. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="index.js" defer></script></body></html>

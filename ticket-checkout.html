@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth" style="scroll-behavior: smooth;"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — The Sunday Social</title>
+  <meta name="description" content="Reserve your seat for an upcoming event at The Sunday Social, with optional add-ons and simple counter or card payment.">
+  <meta name="theme-color" content="#B42819">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B42819'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='44' font-weight='bold' fill='%23FFF7E8'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="tailwind.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&amp;family=Bowlby+One+SC&amp;family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&amp;family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="ticket-checkout.css">
+</head>
+<body class="min-h-screen bg-warm-cream text-on-surface font-body antialiased selection:bg-butter-yellow selection:text-espresso-deep">
+  <div class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- TOP NAVIGATION (Shared App Shell) -->
+    <header class="sticky top-0 z-40 bg-primary border-b-4 border-espresso-deep">
+      <div class="w-full px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <!-- Left Action: The Menu -->
+        <div class="flex items-center gap-4">
+          <a href="index.html#menu" class="inline-flex items-center gap-2 group whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-butter-yellow">
+            <span class="font-label text-label-lg uppercase tracking-wider text-warm-cream underline decoration-butter-yellow decoration-2 underline-offset-4 group-hover:text-butter-yellow transition-colors duration-state-change">
+              The Menu
+            </span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border-2 border-butter-yellow text-butter-yellow group-hover:bg-butter-yellow group-hover:text-espresso-deep transition-colors duration-state-change" aria-hidden="true">
+              <span class="material-symbols-outlined text-base">restaurant_menu</span>
+            </span>
+          </a>
+          <a href="index.html#good-stuff" class="hidden lg:inline-block font-label text-label-lg uppercase tracking-wider text-butter-tint hover:text-butter-yellow transition-colors duration-state-change">
+            The Good Stuff
+          </a>
+        </div>
+
+        <!-- Centered Brand Wordmark -->
+        <a href="index.html#top" class="flex items-center justify-center text-center group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-butter-yellow">
+          <span class="font-slab text-warm-cream text-shadow-espresso-sm text-lg sm:text-2xl lg:text-3xl tracking-tight">
+            THE SUNDAY SOCIAL
+          </span>
+        </a>
+
+        <!-- Right Action: Story + Events + Book a Table + Mobile Toggle -->
+        <div class="flex items-center gap-4">
+          <a href="index.html#story" class="hidden lg:inline-block font-label text-label-lg uppercase tracking-wider text-butter-tint hover:text-butter-yellow transition-colors duration-state-change">
+            Story
+          </a>
+          <a href="event-schedule.html" class="hidden lg:inline-block font-label text-label-lg uppercase tracking-wider text-warm-cream underline decoration-butter-yellow decoration-2 underline-offset-4 hover:text-butter-yellow transition-colors duration-state-change">
+            Events
+          </a>
+          <a href="index.html#visit" class="hidden sm:inline-flex items-center gap-2.5 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-butter-yellow">
+            <span class="font-label text-label-lg uppercase tracking-wider text-warm-cream underline decoration-butter-yellow decoration-2 underline-offset-4 group-hover:text-butter-yellow transition-colors duration-state-change">
+              Book a Table
+            </span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border-2 border-butter-yellow text-butter-yellow group-hover:bg-butter-yellow group-hover:text-espresso-deep transition-colors duration-state-change" aria-hidden="true">
+              <span class="material-symbols-outlined text-base">calendar_today</span>
+            </span>
+          </a>
+
+          <!-- Mobile menu toggle -->
+          <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep hover:bg-warm-cream transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div id="mobile-nav-drawer" hidden class="md:hidden border-t-4 border-espresso-deep bg-butter-yellow px-4 py-5">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-3">
+          <a href="index.html#good-stuff" class="mobile-nav-link py-2 font-slab text-xl text-espresso-deep border-b-2 border-espresso-deep">The Good Stuff</a>
+          <a href="index.html#menu" class="mobile-nav-link py-2 font-slab text-xl text-espresso-deep border-b-2 border-espresso-deep">The Menu</a>
+          <a href="index.html#story" class="mobile-nav-link py-2 font-slab text-xl text-espresso-deep border-b-2 border-espresso-deep">Our Story</a>
+          <a href="event-schedule.html" class="mobile-nav-link py-2 font-slab text-xl text-espresso-deep border-b-2 border-espresso-deep">Event Schedule</a>
+          <a href="#top" aria-current="page" class="mobile-nav-link py-2 font-slab text-xl text-primary border-b-2 border-espresso-deep">Ticket Checkout</a>
+          <a href="index.html#visit" class="mobile-nav-link py-2 font-slab text-xl text-espresso-deep border-b-2 border-espresso-deep">Visit Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- SECTION 01 — CHECKOUT HERO BAND -->
+      <section class="relative bg-primary text-warm-cream border-b-4 border-espresso-deep overflow-x-clip">
+        <!-- Flanking Butter-Yellow Vertical SVG Zigzags -->
+        <svg aria-hidden="true" viewBox="0 0 24 600" preserveAspectRatio="none" class="hidden lg:block pointer-events-none select-none absolute left-0 top-0 h-full w-4 text-butter-yellow z-20">
+          <polygon fill="currentColor" points="0,0 24,25 0,50 24,75 0,100 24,125 0,150 24,175 0,200 24,225 0,250 24,275 0,300 24,325 0,350 24,375 0,400 24,425 0,450 24,475 0,500 24,525 0,550 24,575 0,600 0,600"></polygon>
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 24 600" preserveAspectRatio="none" class="hidden lg:block pointer-events-none select-none absolute right-0 top-0 h-full w-4 text-butter-yellow z-20">
+          <polygon fill="currentColor" points="24,0 0,25 24,50 0,75 24,100 0,125 24,150 0,175 24,200 0,225 24,250 0,275 24,300 0,325 24,350 0,375 24,400 0,425 24,450 0,475 24,500 0,525 24,550 0,575 24,600 24,600"></polygon>
+        </svg>
+
+        <div class="w-full max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 py-10 sm:py-14">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="flex flex-col gap-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="event-schedule.html" class="inline-flex items-center gap-1.5 font-label text-label-sm uppercase px-3 py-1 bg-warm-cream text-espresso-deep border-2 border-espresso-deep hover:bg-butter-yellow transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span>
+                  <span>Back to Schedule</span>
+                </a>
+                <span class="font-label text-label-sm uppercase px-3 py-1 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep">
+                  Box office
+                </span>
+              </div>
+
+              <h1 class="font-slab hero-slab-size text-butter-yellow text-shadow-espresso">
+                <span class="block">TICKET</span>
+                <span class="block text-warm-cream">CHECKOUT.</span>
+              </h1>
+            </div>
+
+            <p class="font-body text-body-lg text-warm-cream max-w-md text-pretty">
+              Workshop seats, supper club tables, and Sunday vinyl passes. Pay at the café counter when you arrive.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02 — INTERACTIVE CHECKOUT WORKSPACE & LIVE 3D TICKET STUB -->
+      <section class="bg-warm-cream py-12 sm:py-16 lg:py-20 border-b-4 border-espresso-deep">
+        <div class="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+
+          <!-- Confirmation Banner (shown on submit) -->
+          <div id="checkout-confirm-banner" hidden class="mb-10 bg-butter-yellow border-4 border-espresso-deep p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 retro-3d-panel">
+            <div class="flex items-start gap-4">
+              <span class="inline-flex items-center justify-center w-11 h-11 bg-primary text-warm-cream border-2 border-espresso-deep shrink-0">
+                <span class="material-symbols-outlined">confirmation_number</span>
+              </span>
+              <div>
+                <p class="font-slab text-2xl text-espresso-deep">Seats reserved · #TSS-0418</p>
+                <p id="checkout-confirm-text" class="font-body text-body-md text-espresso-deep mt-1">
+                  Your reservation is in. Payment is collected at the venue.
+                </p>
+              </div>
+            </div>
+            <a href="event-schedule.html" class="px-5 py-2.5 bg-warm-cream text-espresso-deep border-2 border-espresso-deep font-label text-label-sm uppercase hover:bg-primary hover:text-warm-cream transition-colors duration-state-change shrink-0 self-start sm:self-center">
+              Return to Events
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+            <!-- Left 7 Columns: Checkout Steps Form -->
+            <form id="ticket-checkout-form" class="lg:col-span-7 bg-butter-tint border-4 border-espresso-deep p-6 sm:p-8 retro-3d-panel space-y-8">
+
+              <!-- Step 1: Select Event -->
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b-2 border-espresso-deep">
+                  <div class="flex items-center gap-3">
+                    <span class="px-2.5 py-0.5 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep font-slab text-base">01</span>
+                    <h2 class="font-slab text-xl sm:text-2xl text-espresso-deep">CHOOSE YOUR SESSION</h2>
+                  </div>
+                  <span class="font-label text-label-sm uppercase text-espresso-brown">Season 04</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" role="radiogroup" aria-label="Select event session">
+                  <label class="event-option cursor-pointer bg-butter-yellow border-2 border-espresso-deep p-4 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-label text-label-sm uppercase text-espresso-deep">WED · DEC 30 · 18:30</span>
+                      <input type="radio" name="selected-event" value="wild-sourdough" data-title="WILD SOURDOUGH LAB" data-date="Wed · Dec 30 · 18:30" data-venue="Bakery Table" data-price="35" checked class="text-primary focus:ring-espresso-deep border-2 border-espresso-deep">
+                    </div>
+                    <span class="font-slab text-lg text-espresso-deep leading-tight">WILD SOURDOUGH LAB</span>
+                    <span class="font-slab text-base text-espresso-deep tabular-nums">$35 / seat</span>
+                  </label>
+
+                  <label class="event-option cursor-pointer bg-warm-cream border-2 border-espresso-deep p-4 flex flex-col justify-between gap-2 hover:bg-butter-yellow/60 transition-colors duration-state-change">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-label text-label-sm uppercase text-espresso-brown">SUN · JAN 03 · 18:00</span>
+                      <input type="radio" name="selected-event" value="tomato-burrata" data-title="TOMATO &amp; BURRATA NIGHT" data-date="Sun · Jan 03 · 18:00" data-venue="Main Dining Room" data-price="42" class="text-primary focus:ring-espresso-deep border-2 border-espresso-deep">
+                    </div>
+                    <span class="font-slab text-lg text-espresso-deep leading-tight">TOMATO &amp; BURRATA NIGHT</span>
+                    <span class="font-slab text-base text-primary tabular-nums">$42 / seat</span>
+                  </label>
+
+                  <label class="event-option cursor-pointer bg-warm-cream border-2 border-espresso-deep p-4 flex flex-col justify-between gap-2 hover:bg-butter-yellow/60 transition-colors duration-state-change">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-label text-label-sm uppercase text-espresso-brown">SAT · JAN 02 · 17:00</span>
+                      <input type="radio" name="selected-event" value="latte-art" data-title="LATTE ART THROWDOWN" data-date="Sat · Jan 02 · 17:00" data-venue="Espresso Bar" data-price="10" class="text-primary focus:ring-espresso-deep border-2 border-espresso-deep">
+                    </div>
+                    <span class="font-slab text-lg text-espresso-deep leading-tight">LATTE ART THROWDOWN</span>
+                    <span class="font-slab text-base text-primary tabular-nums">$10 / entry</span>
+                  </label>
+
+                  <label class="event-option cursor-pointer bg-warm-cream border-2 border-espresso-deep p-4 flex flex-col justify-between gap-2 hover:bg-butter-yellow/60 transition-colors duration-state-change">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-label text-label-sm uppercase text-espresso-brown">MON · DEC 28 · 09:00</span>
+                      <input type="radio" name="selected-event" value="vinyl-waffles" data-title="VINYL &amp; WAFFLES" data-date="Mon · Dec 28 · 09:00" data-venue="Courtyard Stage" data-price="0" class="text-primary focus:ring-espresso-deep border-2 border-espresso-deep">
+                    </div>
+                    <span class="font-slab text-lg text-espresso-deep leading-tight">VINYL &amp; WAFFLES</span>
+                    <span class="font-slab text-base text-primary tabular-nums">Free RSVP</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Step 2: Quantity & Cafe Add-Ons -->
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b-2 border-espresso-deep">
+                  <div class="flex items-center gap-3">
+                    <span class="px-2.5 py-0.5 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep font-slab text-base">02</span>
+                    <h2 class="font-slab text-xl sm:text-2xl text-espresso-deep">TICKETS &amp; ADD-ONS</h2>
+                  </div>
+                  <span class="font-label text-label-sm uppercase text-espresso-brown">Max 6 per order</span>
+                </div>
+
+                <div class="bg-warm-cream border-2 border-espresso-deep p-4 flex items-center justify-between gap-4 mb-4">
+                  <div>
+                    <p class="font-slab text-lg text-espresso-deep">NUMBER OF SEATS</p>
+                    <p class="font-body text-body-sm text-espresso-brown">Includes reserved seating and welcome espresso shot.</p>
+                  </div>
+                  <div class="inline-flex items-center border-2 border-espresso-deep bg-butter-yellow">
+                    <button type="button" id="qty-minus" aria-label="Decrease ticket quantity" class="w-10 h-10 flex items-center justify-center font-slab text-xl text-espresso-deep hover:bg-primary hover:text-warm-cream transition-colors duration-state-change cursor-pointer border-r-2 border-espresso-deep">−</button>
+                    <span id="qty-display" class="w-12 text-center font-slab text-xl text-espresso-deep tabular-nums">2</span>
+                    <button type="button" id="qty-plus" aria-label="Increase ticket quantity" class="w-10 h-10 flex items-center justify-center font-slab text-xl text-espresso-deep hover:bg-primary hover:text-warm-cream transition-colors duration-state-change cursor-pointer border-l-2 border-espresso-deep">+</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label class="cursor-pointer bg-warm-cream border-2 border-espresso-deep p-4 flex items-center justify-between gap-3 hover:bg-butter-yellow/50 transition-colors duration-state-change">
+                    <div class="flex items-center gap-3">
+                      <input type="checkbox" class="addon-checkbox text-primary border-2 border-espresso-deep focus:ring-espresso-deep" data-name="Filter Coffee Carafe" data-price="8">
+                      <div>
+                        <p class="font-label text-label-sm uppercase text-espresso-deep">Filter Coffee Carafe</p>
+                        <p class="font-body text-body-sm text-espresso-brown">Single-origin batch for 2</p>
+                      </div>
+                    </div>
+                    <span class="font-slab text-base text-primary tabular-nums">+$8</span>
+                  </label>
+
+                  <label class="cursor-pointer bg-warm-cream border-2 border-espresso-deep p-4 flex items-center justify-between gap-3 hover:bg-butter-yellow/50 transition-colors duration-state-change">
+                    <div class="flex items-center gap-3">
+                      <input type="checkbox" class="addon-checkbox text-primary border-2 border-espresso-deep focus:ring-espresso-deep" data-name="Country Sourdough Loaf" data-price="9">
+                      <div>
+                        <p class="font-label text-label-sm uppercase text-espresso-deep">Country Sourdough Loaf</p>
+                        <p class="font-body text-body-sm text-espresso-brown">Warm bake to take home</p>
+                      </div>
+                    </div>
+                    <span class="font-slab text-base text-primary tabular-nums">+$9</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Step 3: Guest Details & Payment -->
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b-2 border-espresso-deep">
+                  <div class="flex items-center gap-3">
+                    <span class="px-2.5 py-0.5 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep font-slab text-base">03</span>
+                    <h2 class="font-slab text-xl sm:text-2xl text-espresso-deep">GUEST DETAILS</h2>
+                  </div>
+                  <span class="font-label text-label-sm uppercase text-espresso-brown">Your Pass</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                  <div>
+                    <label for="guest-name" class="block font-label text-label-sm uppercase text-espresso-deep mb-1.5">Full Name</label>
+                    <input id="guest-name" type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 bg-warm-cream border-2 border-espresso-deep font-body text-body-md text-espresso-deep focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  </div>
+                  <div>
+                    <label for="guest-email" class="block font-label text-label-sm uppercase text-espresso-deep mb-1.5">Email Address</label>
+                    <input id="guest-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 bg-warm-cream border-2 border-espresso-deep font-body text-body-md text-espresso-deep focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  </div>
+                </div>
+
+                <div class="mb-5">
+                  <label for="guest-note" class="block font-label text-label-sm uppercase text-espresso-deep mb-1.5">Dietary or Seating Note (Optional)</label>
+                  <input id="guest-note" type="text" placeholder="Anything we should know?" class="w-full px-3.5 py-2.5 bg-warm-cream border-2 border-espresso-deep font-body text-body-md text-espresso-deep placeholder:text-espresso-brown/70 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+
+                <div class="bg-warm-cream border-2 border-espresso-deep p-4">
+                  <p class="font-label text-label-sm uppercase text-espresso-deep mb-3">Payment Method</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 border-2 border-espresso-deep bg-butter-yellow">
+                      <input type="radio" name="payment-mode" value="counter" checked class="text-primary border-2 border-espresso-deep focus:ring-espresso-deep">
+                      <span class="font-label text-label-sm uppercase text-espresso-deep">Pay at Café Counter</span>
+                    </label>
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 border-2 border-espresso-deep bg-butter-tint">
+                      <input type="radio" name="payment-mode" value="card" class="text-primary border-2 border-espresso-deep focus:ring-espresso-deep">
+                      <span class="font-label text-label-sm uppercase text-espresso-deep">Card at venue</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submit Action -->
+              <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p class="font-body text-body-sm text-espresso-brown">
+                   Pay at the café counter when you arrive.
+                </p>
+                <button type="submit" id="confirm-tickets-btn" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-primary text-on-primary border-2 border-espresso-deep hover:bg-butter-yellow hover:text-espresso-deep transition-colors duration-state-change cursor-pointer shrink-0">
+                  <span class="font-label text-label-lg uppercase">Reserve tickets</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">confirmation_number</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Right 5 Columns: Live Retro 3D Ticket Stub & Order Summary -->
+            <aside class="lg:col-span-5 retro-3d-stage lg:sticky lg:top-28">
+              <div class="retro-3d-ticket bg-warm-cream text-espresso-deep border-4 border-espresso-deep p-6 sm:p-8">
+
+                <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-espresso-deep pb-4 mb-5">
+                  <span class="px-2.5 py-1 bg-butter-yellow text-espresso-deep border-2 border-espresso-deep font-label text-label-sm uppercase">
+                    Admit <span id="stub-qty-badge">2</span> · Guest pass
+                  </span>
+                  <span class="font-label text-label-sm uppercase text-espresso-brown">TICKET #TSS-0418</span>
+                </div>
+
+                <p class="font-label text-label-sm uppercase text-primary mb-1">Selected Session</p>
+                <h2 id="stub-event-title" class="font-slab text-3xl sm:text-4xl text-espresso-deep leading-none mb-3">
+                  WILD SOURDOUGH LAB
+                </h2>
+
+                <div class="grid grid-cols-2 gap-4 py-4 border-y-2 border-espresso-deep mb-5">
+                  <div>
+                    <span class="block font-label text-label-sm uppercase text-espresso-brown">Date &amp; Time</span>
+                    <span id="stub-event-date" class="font-display font-bold text-base text-espresso-deep">Wed · Dec 30 · 18:30</span>
+                  </div>
+                  <div>
+                    <span class="block font-label text-label-sm uppercase text-espresso-brown">Location</span>
+                    <span id="stub-event-venue" class="font-display font-bold text-base text-espresso-deep">Bakery Table</span>
+                  </div>
+                </div>
+
+                <!-- Itemized Breakdown -->
+                <div class="space-y-2.5 pb-5 border-b-2 border-dashed border-espresso-deep mb-5">
+                  <div class="flex items-center justify-between gap-2 font-body text-body-md">
+                    <span id="stub-seats-line" class="text-espresso-deep">2 × Event Seats ($35)</span>
+                    <span id="stub-seats-total" class="font-bold text-espresso-deep tabular-nums">$70</span>
+                  </div>
+                  <div id="stub-addons-list" class="space-y-1.5"></div>
+                  <div class="flex items-center justify-between gap-2 font-body text-body-sm text-espresso-brown">
+                    <span>Booking fee</span>
+                    <span class="tabular-nums">$0</span>
+                  </div>
+                </div>
+
+                <!-- Total -->
+                <div class="flex items-center justify-between gap-4 mb-6">
+                  <span class="font-slab text-2xl text-espresso-deep">TOTAL DUE</span>
+                  <span id="stub-grand-total" class="font-slab text-3xl sm:text-4xl text-primary tabular-nums">$70</span>
+                </div>
+
+                <!-- Perforated Footer Stamp -->
+                <div class="bg-butter-tint border-2 border-espresso-deep p-3.5 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="block font-label text-label-sm uppercase text-espresso-deep">412 Sunnyside Lane</span>
+                    <span class="font-body text-body-sm text-espresso-brown">Present this pass at the counter</span>
+                  </div>
+                  <span class="w-8 h-8 rounded-full border-2 border-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                    <span class="w-3 h-3 rounded-full bg-primary"></span>
+                  </span>
+                </div>
+
+              </div>
+            </aside>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (FULL-BLEED ESPRESSO-DEEP BAND) -->
+    <footer class="bg-espresso-deep text-warm-cream py-12 lg:py-16">
+      <div class="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b-2 border-outline">
+          <div class="md:col-span-6 flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <svg class="w-8 h-8 text-butter-yellow animate-spin-slow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 1L14.3 8.2L21.5 6.5L16.2 12L21.5 17.5L14.3 15.8L12 23L9.7 15.8L2.5 17.5L7.8 12L2.5 6.5L9.7 8.2L12 1Z" style="transform-box: fill-box; transform-origin: center;"></path>
+              </svg>
+              <span class="font-slab text-2xl text-butter-yellow">THE SUNDAY SOCIAL</span>
+            </div>
+            <p class="font-body text-body-md text-butter-tint max-w-sm">
+              A neighbourhood brunch house for slow mornings and very good coffee.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase text-butter-yellow mb-1">Explore</span>
+            <a href="index.html#good-stuff" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">The Good Stuff</a>
+            <a href="index.html#menu" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">The Menu</a>
+            <a href="index.html#story" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">Our Story</a>
+            <a href="event-schedule.html" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">Event Schedule</a>
+            <a href="index.html#visit" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">Visit Us</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase text-butter-yellow mb-1">Contact</span>
+            <a href="mailto:hello@thesundaysocial.com" class="font-body text-body-md text-warm-cream hover:text-butter-yellow">hello@thesundaysocial.com</a>
+            <span class="font-body text-body-sm text-outline-variant">@thesundaysocial</span>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p class="font-label text-label-sm uppercase text-butter-tint">
+            The Sunday Social · Sunnyside Quarter
+          </p>
+          <p class="font-body text-body-sm text-outline-variant">
+            © 2026 The Sunday Social. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="ticket-checkout.js" defer></script>
+
+
+</body></html>

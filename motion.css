@@ -1,0 +1,96 @@
+/* Shared interaction & motion system — compositor-friendly, reduced-motion aware */
+:root {
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 150ms;
+  --t-base: 240ms;
+  --t-slow: 420ms;
+}
+
+/* Clean taps on touch devices, no flash or 300ms delay */
+button, a, input, select, textarea, label[for] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #F2D66D;
+  outline-offset: 3px;
+}
+
+/* Tactile press for chunky bordered buttons and controls */
+:where(button, a.border-2):not(.retro-3d-ticket):not(.retro-3d-card) {
+  transition-property: transform, box-shadow, background-color, color, border-color, opacity;
+  transition-duration: var(--t-fast);
+  transition-timing-function: var(--ease-editorial);
+}
+:where(button, a.border-2):hover:not(:disabled, [aria-pressed="true"]) {
+  transform: translate(-1px, -1px);
+}
+:where(button, a.border-2):active:not(:disabled) {
+  transform: translate(1px, 1px);
+  transition-duration: 90ms;
+}
+:where(button, a)[aria-current="page"] {
+  transform: none;
+}
+
+/* Mobile navigation drawer entrance */
+#mobile-nav-drawer:not([hidden]) {
+  animation: drawer-in var(--t-base) var(--ease-editorial) both;
+}
+@keyframes drawer-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Confirmation & RSVP banners */
+.banner-enter {
+  animation: banner-in var(--t-base) var(--ease-editorial) both;
+}
+@keyframes banner-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Event filter card reveal */
+.event-card.is-entering {
+  animation: card-in var(--t-slow) var(--ease-editorial) both;
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Quantity counter pop & live stub refresh */
+.qty-pop {
+  animation: qty-pop 220ms var(--ease-editorial) both;
+}
+@keyframes qty-pop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+.stub-refresh {
+  animation: stub-refresh 260ms var(--ease-editorial) both;
+}
+@keyframes stub-refresh {
+  from { opacity: 0.55; transform: translateY(3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(button, a.border-2),
+  :where(button, a.border-2):hover,
+  :where(button, a.border-2):active {
+    transform: none !important;
+    transition: none !important;
+  }
+  #mobile-nav-drawer:not([hidden]),
+  .banner-enter,
+  .event-card.is-entering,
+  .qty-pop,
+  .stub-refresh {
+    animation: none !important;
+  }
+}
